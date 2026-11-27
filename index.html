@@ -1,1220 +1,1174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sehan's Profile</title>
+    <title>Nursehan Zaelani — Graphic & UI/UX Designer</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Poppins for headings, DM Sans for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <!-- Tailwind CSS CDN & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#D8D7D3',      // Latar belakang luar warm taupe/grey (Light)
+                        stonebase: '#F2F1EE',   // Latar utama off-white hangat (Light)
+                        charcoal: '#1C1C1C',    // Teks utama hitam lembut (Light)
+                        muted: '#7A7975',       // Teks sekunder abu-abu hangat
+                        hairline: '#E5E4E0',    // Garis pembatas halus
+                        // Palet Dark Mode Warm Charcoal
+                        darkcanvas: '#111110',  // Latar belakang luar gelap
+                        darkstone: '#1A1A18',   // Latar utama kartu gelap
+                        darkcard: '#232320',    // Latar kartu lapisan elevated gelap
+                        darkhairline: '#2E2E2A' // Garis pembatas halus gelap
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* General Styles */
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #E5E4E0;
+            border-radius: 9999px;
+            padding: .45rem .75rem;
+            font-size: .72rem;
+            line-height: 1rem;
+            color: #686761;
+            background: #F7F6F3;
+        }
+        .dark .skill-chip {
+            border-color: #383833;
+            color: #D8D7D0;
+            background: #242420;
+        }
+    
+        /* Refined typography scale and spacing */
+        :root {
+            --space-section-y: clamp(3.5rem, 6vw, 5rem);
+            --space-heading-gap: 0.875rem;
+            --body-leading: 1.72;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #ffffff;
-            color: #333;
-            margin: 0;
-            padding: 15px;
-            font-size: 14px; /* Base font size */
-            line-height: 1.5;
-            transition: background-color 0.3s, color 0.3s;
+            font-size: 15px;
+            line-height: var(--body-leading);
+            letter-spacing: -0.008em;
         }
 
-        h1, h2, h3, p {
-            margin: 0;
-            padding: 0;
+        header {
+            letter-spacing: 0;
         }
 
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #1a1a1a;
-            color: #e0e0e0;
+        /* Main hero: clear display hierarchy without oversized type */
+        #top > div:first-child > section h1 {
+            font-size: clamp(2.15rem, 5vw, 3.5rem) !important;
+            line-height: 1.13 !important;
+            letter-spacing: -0.055em !important;
+            max-width: 15ch;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 1.125rem !important;
         }
 
-        body.dark-mode .navbar {
-            background-color: #2b2b2b;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        #top > div:first-child > section > p:not([class*="text-[10px"]) {
+            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            line-height: 1.65;
         }
 
-        body.dark-mode .nav-links a,
-        body.dark-mode .mobile-nav-links a {
-            color: #f1f1f1;
+        /* Section titles: one consistent scale across the whole page */
+        main section h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem) !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.045em !important;
+            margin-bottom: 0.8rem !important;
         }
 
-        body.dark-mode .nav-links a:hover {
-            color: #0099ff;
+        main section h3 {
+            font-size: clamp(1.125rem, 2vw, 1.375rem) !important;
+            line-height: 1.3 !important;
+            letter-spacing: -0.03em !important;
         }
 
-        body.dark-mode .mobile-menu-overlay {
-            background-color: #1a1a1a;
+        main section h4 {
+            font-size: 0.6875rem;
+            line-height: 1.4;
+            letter-spacing: 0.13em;
         }
 
-        body.dark-mode .mobile-menu-close-btn {
-            background: none;
-            border-color: #555;
-            color: #e0e0e0;
+        /* Eyebrow labels stay small, crisp, and consistently spaced */
+        main section p[class*="text-[10px"],
+        main section p[class*="text-[11px"] {
+            font-size: 0.6875rem !important;
+            line-height: 1.4 !important;
+            letter-spacing: 0.16em !important;
+            margin-bottom: 0.8rem !important;
         }
 
-        body.dark-mode .profile-info h1,
-        body.dark-mode .section-item h2,
-        body.dark-mode .portfolio-section h2,
-        body.dark-mode .contact-section h2 {
-            color: #f1f1f1;
+        /* Paragraphs and supporting copy */
+        main section p[class*="leading-relaxed"],
+        main section p[class*="leading-[1.75]"] {
+            font-size: 0.9375rem !important;
+            line-height: var(--body-leading) !important;
         }
 
-        body.dark-mode .profile-info p {
-            color: #ccc;
+        /* Section rhythm */
+        main section[id="services"],
+        main section[id="projects"],
+        main section[id="experience"],
+        main section.bg-stonebase:not(#top section),
+        main section.bg-white:not(#about) {
+            padding-top: var(--space-section-y) !important;
+            padding-bottom: var(--space-section-y) !important;
         }
 
-        body.dark-mode .accordion {
-            background-color: #2b2b2b;
-            color: #e0e0e0;
+        #about {
+            padding-top: clamp(3.75rem, 6vw, 4.75rem) !important;
+            padding-bottom: clamp(3.25rem, 5vw, 4rem) !important;
         }
 
-        body.dark-mode .accordion:hover {
-            background-color: #3d3d3d;
+        main section h2 + p {
+            margin-top: 0;
         }
 
-        body.dark-mode .panel {
-            background-color: #252525;
-            border-left-color: #0099ff;
+        /* Cards: tighten internal rhythm and improve scanability */
+        main article {
+            padding: clamp(1.125rem, 2.5vw, 1.75rem);
         }
 
-        body.dark-mode .panel p,
-        body.dark-mode .panel ul {
-            color: #ccc;
+        main article p {
+            line-height: 1.7;
         }
 
-        body.dark-mode .contact-section {
-            background-color: #2b2b2b;
+        main article ul {
+            margin-top: 0.25rem;
         }
 
-        body.dark-mode .form-group label {
-            color: #e0e0e0;
+        main article li {
+            font-size: 0.9rem;
+            line-height: 1.65;
         }
 
-        body.dark-mode .form-group input,
-        body.dark-mode .form-group textarea {
-            background-color: #3d3d3d;
-            border-color: #555;
-            color: #f1f1f1;
+        /* Navigation and controls remain secondary to page content */
+        header nav {
+            font-size: 0.8125rem !important;
+            line-height: 1.4;
         }
 
-        body.dark-mode .site-footer {
-            color: #999;
-        }
-
-        body.dark-mode .social-icons a {
-            color: #999;
-        }
-
-        body.dark-mode .social-icons a:hover {
-            color: #0099ff;
-        }
-
-        /* Switch styles */
-        .switch-container {
-            position: relative;
-            width: 50px;
-            height: 28px;
-            background-color: #e9e9e9;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .switch-container.dark-mode {
-            background-color: #444;
-        }
-
-        .switch-circle {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: #fff;
-            border-radius: 50%;
-            top: 2px;
-            left: 2px;
-            transition: transform 0.3s;
-        }
-
-        .switch-container.dark-mode .switch-circle {
-            transform: translateX(22px);
-            background-color: #3b82f6;
-        }
-
-        .switch-icon {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 14px;
-            color: #666;
-            transition: color 0.3s;
-        }
-
-        .switch-icon.sun {
-            left: 5px;
-        }
-
-        .switch-icon.moon {
-            right: 5px;
-        }
-
-        .switch-container.dark-mode .switch-icon.sun {
-            color: #888;
-        }
-
-        .switch-container.dark-mode .switch-icon.moon {
-            color: #fff;
-        }
-
-        /* Style for Navigation */
-        .navbar {
-            background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-            font-family: 'Poppins', sans-serif;
-            padding: 8px 0;
-            width: 100%;
-            transition: background-color 0.3s;
-        }
-        
-        .navbar-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        .nav-brand img {
-            height: 35px;
-            width: auto;
-        }
-        
-        .nav-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            gap: 20px; /* Adjusting gap for better spacing */
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            font-size: 0.9em;
-        }
-        
-        .nav-links a:hover {
-            color: #007bff;
-        }
-
-        .lang-switcher-btn, .dark-mode-switcher-btn {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: #555;
-            cursor: pointer;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            text-decoration: none;
-        }
-
-        .dark-mode-switcher-btn:hover, .lang-switcher-btn:hover {
-            color: #007bff;
-        }
-        
-        .cta-btn {
-            background-color: #007bff;
-            color: white !important;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-            font-size: 0.9em;
-        }
-        
-        .cta-btn:hover {
-            background-color: #0056b3;
-        }
-
-        /* Mobile menu toggle button */
-        .menu-toggle {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5em;
-            color: #333;
-            border: none;
-            background: none;
-            padding: 5px;
-        }
-        
-        /* Mobile menu overlay */
-        .mobile-menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: #ffffff;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start; /* Changed from space-between */
-            padding: 20px 30px;
-            box-sizing: border-box;
-            transform: translateX(-100%);
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .mobile-menu-overlay.open {
-            transform: translateX(0);
-        }
-
-        .mobile-menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        
-        .mobile-menu-header h2 {
-            font-size: 2em;
-            font-weight: 700;
-        }
-
-        .mobile-menu-close-btn {
-            background: none;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1.5em;
-            cursor: pointer;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #333;
-        }
-        
-        .mobile-nav-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-bottom: 40px; /* Added spacing below the links */
-        }
-        
-        .mobile-nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-size: 2em;
-            font-weight: 600;
-            transition: color 0.3s ease;
-        }
-
-        /* New container for language and dark mode switchers */
-        .mobile-menu-bottom-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 15px; /* Adjust the spacing between the two elements */
-        }
-
-        .lang-switcher, .dark-mode-switcher {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #666;
-            font-size: 1em;
-            cursor: pointer;
-            align-self: flex-start;
-        }
-        
-        .lang-switcher i, .dark-mode-switcher i {
-            color: #333;
-        }
-
-        /* Profile Section */
-        .profile-container {
-            display: flex;
-            align-items: flex-start;
-            gap: 25px;
-            max-width: 800px;
-            margin: 40px auto 0 auto;
-        }
-        
-        .profile-picture {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-
-        .profile-info {
-            flex-grow: 1;
-        }
-
-        .profile-info h1 {
-            font-size: 1.8em;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .profile-info p {
-            font-size: 0.9em;
-            color: #555;
-            margin: 5px 0 15px 0;
-        }
-        
-        .contact-link {
-            display: inline-block;
-            background-color: #007bff;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9em;
-            transition: background-color 0.3s ease;
-        }
-
-        .contact-link:hover {
-            background-color: #0056b3;
-            text-decoration: none;
-        }
-
-        /* Experience and Education Wrapper */
-        .section-wrapper {
-            max-width: 900px;
-            margin: 40px auto 0 auto;
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .section-item {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .section-item h2, .portfolio-section h2, .contact-section h2 {
-            font-size: 1.3em;
-            margin-bottom: 15px;
-            color: #333;
-            font-weight: 600;
-        }
-
-        /* Style for Portfolio Banner */
-        .portfolio-section {
-            max-width: 900px;
-            margin: 40px auto;
-        }
-        .portfolio-banner {
-            display: flex;
-            background-color: #1a1a1a;
-            border-radius: 10px;
-            color: white;
-            overflow: hidden;
-        }
-        .portfolio-banner-content {
-            flex: 1;
-            padding: 30px;
-            display: flex;
-            flex-direction: row; /* Align gif and text horizontally */
-            justify-content: center;
-            align-items: center;
-            gap: 20px; /* Space between the gif and the text wrapper */
-        }
-        .portfolio-banner-gif {
-            width: 300px; /* PERUBAHAN: Ukuran gambar animasi diperbesar */
-            height: auto;
-            flex-shrink: 0;
-        }
-        .portfolio-text-wrapper {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .portfolio-banner-content h3 {
-            font-size: 1.5em;
-            font-weight: 600;
-            margin: 0;
+        header button {
             line-height: 1.2;
         }
-        .portfolio-banner-content p {
-            font-size: 0.9em;
-            margin: 10px 0;
-            line-height: 1.5;
-        }
-        .portfolio-banner-image {
-            flex: 1;
-            background-image: url('image_d9b3dd.png');
-            background-size: cover;
-            background-position: center;
-            min-height: 200px;
-            display: none; /* Menyembunyikan elemen banner-image agar GIF menempati ruang yang ada */
-        }
 
-                @media (max-width: 768px) {
-    .portfolio-btn {
-        align-self: center !important; /* override align-self: flex-start */}
-        }
-
-        .portfolio-btn {
-            display: inline-block;
-            background-color: #ffffff;
-            color: #1a1a1a;
-            padding: 10px 18px;
-            text-decoration: none;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.85em;
-            transition: background-color 0.3s ease;
-            align-self: flex-start; /* Tambahan kode untuk membuat lebar tombol pas dengan teks */
-        }
-
-
-        .portfolio-btn:hover {
-            background-color: #e9e9e9;
-        }
-
-        /* Responsive Portfolio Banner */
-        @media (max-width: 768px) {
-            .portfolio-banner {
-                flex-direction: column;
+        @media (max-width: 640px) {
+            body {
+                font-size: 14px;
             }
-            .portfolio-banner-content {
-                flex-direction: column; /* Stack elements vertically on mobile */
-                padding: 20px;
-                text-align: center;
-                align-items: center;
+
+            #top > div:first-child > section h1 {
+                max-width: 17ch;
+                font-size: clamp(2rem, 9vw, 2.75rem) !important;
+                line-height: 1.16 !important;
             }
-            .portfolio-banner-image {
-                min-height: 180px;
-                display: none;
+
+            main section h2 {
+                font-size: clamp(1.625rem, 7vw, 2rem) !important;
             }
-            .portfolio-banner-gif {
-                width: 150px; /* PERUBAHAN: Ukuran gambar animasi yang lebih kecil untuk mobile */
-                margin-bottom: 15px; /* Add space below the gif */
-            }
-            .portfolio-text-wrapper {
-                align-items: center;
+
+            main section p[class*="leading-relaxed"],
+            main section p[class*="leading-[1.75]"] {
+                font-size: 0.9rem !important;
             }
         }
 
-        /* Accordion */
-        .accordion {
-            background-color: #f7f7f7;
-            color: #333;
-            cursor: pointer;
-            padding: 12px 18px;
-            width: 100%;
-            border: none;
-            text-align: left;
-            outline: none;
-            font-size: 0.9em;
-            transition: background-color 0.3s ease;
-            border-radius: 6px;
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'Poppins', sans-serif;
+
+
+        /* Subtle motion system: reveal, lift, and gentle interactive feedback */
+        html { scroll-behavior: smooth; }
+        main section { position: relative; }
+        main article,
+        main section .grid > div.rounded-2xl,
+        main section .grid > article {
+            transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease, border-color .35s ease;
+        }
+        main article:hover,
+        main section .grid > div.rounded-2xl:hover,
+        main section .grid > article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 34px -22px rgba(28,28,28,.28);
+            border-color: rgba(122,121,117,.35);
+        }
+        .dark main article:hover,
+        .dark main section .grid > div.rounded-2xl:hover,
+        .dark main section .grid > article:hover {
+            box-shadow: 0 18px 38px -22px rgba(0,0,0,.75);
+            border-color: rgba(216,215,208,.2);
+        }
+        header nav a { position: relative; }
+        header nav a::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -5px;
+            height: 1px; background: currentColor; transform: scaleX(0);
+            transform-origin: right; transition: transform .25s ease;
+        }
+        header nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button:active, a:active { transform: scale(.98); }
+        .motion-ready [data-reveal] {
+            opacity: 0; transform: translateY(22px);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+        #top > div:first-child > section h1 { animation: hero-rise .85s .12s both cubic-bezier(.2,.7,.2,1); }
+        #top > div:first-child > section > p { animation: hero-rise .75s .25s both cubic-bezier(.2,.7,.2,1); }
+        @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .motion-ready [data-reveal] { opacity: 1; transform: none; }
         }
 
-        .accordion:hover {
-            background-color: #e9ecef;
-        }
-
-        .accordion i {
-            transition: transform 0.3s ease;
-        }
-
-        .accordion.active i {
-            transform: rotate(90deg);
-        }
-
-        .panel {
-            padding: 0 18px;
-            display: none;
-            background-color: white;
-            overflow: hidden;
-            border-left: 3px solid #007bff;
-            margin-bottom: 12px;
-        }
-
-        .panel p, .panel ul {
-            font-size: 0.85em;
-            color: #555;
-            margin: 8px 0;
-        }
-        
-        .panel ul {
-            padding-left: 20px;
-        }
-        
-        .panel ul li {
-            margin-bottom: 4px;
-        }
-
-        /* Button */
-        .view-cert-btn {
-            background-color: #007bff;
-            color: white;
-            padding: 6px 12px;
-            font-size: 0.8em;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 8px;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .view-cert-btn {
-            background-color: #007bff;
-            color: white;
-            padding: 6px 12px;
-            font-size: 0.8em;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 8px;
-            font-family: 'Poppins', sans-serif;
-            text-decoration: none; /* Make it look like a button */
-            display: inline-block;
-        }
-
-        .view-cert-btn:hover {
-            background-color: #0056b3;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.7);
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-
-        .modal-content {
-            position: relative;
-            max-width: 80%;
-            max-height: 80%;
-            background: white;
-            border-radius: 6px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 8px;
-            right: 12px;
-            font-size: 20px;
-            cursor: pointer;
-            color: #333;
-            z-index: 1001;
-        }
-
-        /* Carousel */
-        .carousel-container {
-            display: flex;
-            transition: transform 0.5s ease;
-            width: 100%;
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            max-height: 60vh;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            height: auto;
+    
+        /* Custom handshake mark: recolored automatically by the current light/dark text color */
+        .handshake-mark {
             display: block;
+            width: 2.15rem;
+            height: 2.15rem;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/png;base64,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") center / contain no-repeat;
+            mask: url("data:image/png;base64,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") center / contain no-repeat;
+        }
+        @media (min-width: 640px) {
+            .handshake-mark { width: 2.4rem; height: 2.4rem; }
         }
 
-        .prev, .next {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 18px;
-            background-color: rgba(0,0,0,0.5);
-            color: white;
-            padding: 5px 8px;
-            cursor: pointer;
-            border-radius: 50%;
-        }
-
-        .prev { left: 8px; }
-        .next { right: 8px; }
-
-        /* Close Button in Modal */
-        .close-btn {
-            background-color: #dc3545;
-            color: white;
-            padding: 7px 14px;
-            font-size: 0.8em;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin: 12px 0;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .close-btn:hover {
-            background-color: #b02a37;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            max-width: 500px;
-            margin: 40px auto;
-            padding: 30px;
-            background-color: #f7f7f7;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .contact-section h2 {
-            font-size: 1.5em;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .contact-section p {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .form-group {
-            text-align: left;
-        }
-        
-        .form-group label {
-            display: block;
-            font-size: 0.85em;
-            color: #333;
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9em;
-            box-sizing: border-box;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-
-        .form-submit-btn {
-            background-color: #007bff;
-            color: #ffffff;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9em;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .form-submit-btn:hover {
-            background-color: #0056b3;
-        }
-
-        /* Footer */
-        .site-footer {
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 40px;
-            color: #6c757d;
-        }
-
-        .social-icons {
-            margin-bottom: 12px;
-        }
-
-        .social-icons a {
-            margin: 0 8px;
-            color: #6c757d;
-            font-size: 1.1em;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .social-icons a:hover {
-            color: #007bff;
-        }
-        
-        .site-footer p {
-            font-size: 0.8em;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .profile-container {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                gap: 20px;
-            }
-
-            .profile-info {
-                margin-top: 15px;
-            }
-            
-            .navbar-container .nav-links,
-            .navbar-container .cta-btn {
-                display: none;
-            }
-            
-            .menu-toggle {
-                display: block;
-            }
-            
-            .section-wrapper {
-                flex-direction: column;
-                gap: 25px;
-            }
-
-            .section-item {
-                min-width: 100%;
-            }
-        }
     </style>
 </head>
-<body>
+<body class="bg-canvas dark:bg-darkcanvas text-charcoal dark:text-stonebase font-sans antialiased selection:bg-charcoal selection:text-white dark:selection:bg-stonebase dark:selection:text-charcoal py-3 px-2.5 sm:py-6 sm:px-6 lg:py-10 lg:px-8 transition-colors duration-300">
 
-<nav class="navbar">
-    <div class="navbar-container">
-        <a href="#home" class="nav-brand">
-            <img id="nav-logo" src="img/logo1.png" alt="Logo">
-        </a>
-        <button class="menu-toggle" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-        <ul class="nav-links">
-            <li><a href="#home"><span data-en="Beranda">Home</span></a></li>
-            <li><a href="#experience"><span data-en="Pengalaman">Experience</span></a></li>
-            <li><a href="#education"><span data-en="Pendidikan">Education</span></a></li>
-            <li><a href="#portfolio"><span data-en="Portofolio">Portfolio</span></a></li>
-            <li><a href="#contact"><span data-en="Kontak">Contact</span></a></li>
-            <li><a href="https://wa.me/6289602307535" class="cta-btn" target="_blank"><span data-en="Mari Berbincang">Let's Talk</span></a></li>
-            <li><a href="#" onclick="toggleLanguage()" class="lang-switcher-btn"><i class="fas fa-globe"></i><span id="lang-text-desktop">IDN</span></a></li>
-            <li>
-                <div class="switch-container" id="darkModeSwitch">
-                    <i class="fas fa-sun switch-icon sun"></i>
-                    <i class="fas fa-moon switch-icon moon"></i>
-                    <div class="switch-circle"></div>
-                </div>
-            </li>
-        </ul>
-    </div>
-</nav>
+    <!-- =========================================================================
+         KONTAINER UTAMA (Bingkai Kartu Besar Membulat seperti Referensi)
+    ========================================================================== -->
+    <main id="top" class="max-w-5xl mx-auto bg-stonebase dark:bg-darkstone rounded-[32px] sm:rounded-[48px] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden border border-white/60 dark:border-darkhairline transition-colors duration-300">
 
-<div class="mobile-menu-overlay">
-    <div class="mobile-menu-header">
-        <h2 data-en="Menu">Menu</h2>
-        <button class="mobile-menu-close-btn">&times;</button>
-    </div>
-    <ul class="mobile-nav-links">
-        <li><a href="#home"><span data-en="Beranda">Home</span></a></li>
-        <li><a href="#experience"><span data-en="Pengalaman">Experience</span></a></li>
-        <li><a href="#education"><span data-en="Pendidikan">Education</span></a></li>
-        <li><a href="#portfolio"><span data-en="Portofolio">Portfolio</span></a></li>
-        <li><a href="#contact"><span data-en="Kontak">Contact</span></a></li>
-    </ul>
-    <div class="mobile-menu-bottom-controls">
-        <div class="lang-switcher" onclick="toggleLanguage()">
-            <i class="fas fa-globe"></i>
-            <span id="lang-text">IDN</span>
-        </div>
-        <div class="dark-mode-switcher" onclick="toggleDarkMode()">
-            <i id="dark-mode-icon-mobile" class="fas fa-moon"></i>
-            <span data-en="Mode Gelap">Dark Mode</span>
-        </div>
-    </div>
-</div>
-
-<div id="home" class="profile-container">
-    <img src="img/sehan.png" alt="Nursehan Zaelani" class="profile-picture">
-    <div class="profile-info">
-        <h1>Nursehan Zaelani</h1>
-        <p data-en="Saya lulusan Teknik Informatika dari STMIK IKMI Cirebon. Saat ini, saya bekerja sebagai Graphic Designer di Showroom Setia Kawan Motor, Remote Graphic & UI Designer di PT Tecnolica Malini Kayya, dan Private Graphic Design Tutor di Hitaclass (PT Hitamedia Inovasi Hutama). Dengan minat pada visual storytelling dan desain berpusat pada pengguna, saya membantu bisnis dan individu menciptakan pengalaman digital yang menarik dan efektif.">I'm a graduate of Informatics Engineering from STMIK IKMI Cirebon. Currently, I work as a Graphic Designer at Showroom Setia Kawan Motor, a Remote Graphic & UI Designer at PT Tecnolica Malini Kayya, and a Private Graphic Design Tutor at Hitaclass (PT Hitamedia Inovasi Hutama). With a passion for visual storytelling and user-centered design, I help businesses and individuals create engaging and effective digital experiences.</p>
-        <a href="#contact" class="contact-link"><span data-en="Tertarik untuk berkolaborasi? Jangan ragu untuk mengirim email kepada saya!">Interested in collaborating? Feel free to email me!</span></a>
-    </div>
-</div>
-
-<div id="experience">
-    <div class="section-wrapper">
-        <div class="section-item">
-            <h2 data-en="Pengalaman Profesional">Professional Experience</h2>
-            <button class="accordion">
-                <span data-en="Graphic Designer - Setia Kawan Motor (Apr 2024 – Sekarang)">Graphic Designer - Setia Kawan Motor (Apr 2024 – Present)</span>
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <div class="panel">
-                <p data-en="Di Honda Setia Kawan Motor Cirebon, saya mendukung upaya pemasaran perusahaan dengan membuat desain yang menarik secara visual. Peran saya meliputi:">At Honda Setia Kawan Motor Cirebon, I support the company's marketing efforts by creating visually appealing designs. My role involves:</p>
-                <ul>
-                    <li data-en="Mendesain brosur, X-banner, dan materi promosi lainnya">Designing brochures, X-banners, and other promotional materials</li>
-                    <li data-en="Membuat konten media sosial untuk meningkatkan brand awareness">Creating social media content to enhance brand awareness</li>
-                    <li data-en="Memastikan konsistensi desain di berbagai saluran pemasaran">Ensuring design consistency across various marketing channels</li>
-                </ul>
-                <p data-en="Melalui komunikasi visual yang efektif, saya membantu memperkuat merek perusahaan dan menarik calon pelanggan.">Through effective visual communication, I help strengthen the company's brand and attract potential customers.</p>
-            </div>
-            <button class="accordion">
-                <span data-en="Graphic Designer & UI Designer - PT Tecnolica Malini Kayya (Mar 2025 – Sekarang)">Graphic Designer & UI Designer - PT Tecnolica Malini Kayya (Mar 2025 – Present)</span>
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <div class="panel">
-                <p data-en="Sebagai Graphic & UI Designer di Tecnolica, saya berkontribusi pada pertumbuhan bisnis kecil dan menengah dengan membuat aset digital yang menarik secara visual dan antarmuka pengguna yang intuitif yang meningkatkan kehadiran online mereka. Peran saya meliputi:">As a Graphic & UI Designer at Tecnolica, I contribute to the growth of small and medium businesses by creating visually compelling digital assets and intuitive user interfaces that enhance their online presence. My role involves:</p>
-                <ul>
-                    <li data-en="Mendesain tata letak situs web dalam format JPG dan PSD untuk tinjauan klien">Designing website layouts in JPG and PSD formats for client review</li>
-                    <li data-en="Membuat materi iklan yang menarik, banner situs web, dan materi pemasaran digital lainnya">Creating engaging ad creatives, website banners, and other digital marketing materials</li>
-                    <li data-en="Menerapkan prinsip UI/UX untuk meningkatkan keterlibatan pelanggan melalui desain yang efektif dan ramah pengguna">Applying UI/UX principles to improve customer engagement through effective, user-friendly design</li>
-                    <li data-en="Menerjemahkan tujuan pemasaran ke dalam visual berkualitas tinggi dan desain antarmuka">Translating marketing objectives into high-quality visuals and interface designs</li>
-                    <li data-en="Membuat komponen UI yang bersih, konsisten, dan responsif yang selaras dengan branding dan tujuan klien">Crafting clean, consistent, and responsive UI components that align with client branding and goals</li>
-                    <li data-en="Memastikan desain responsif dan ramah pengguna di berbagai perangkat">Ensuring responsive and user-friendly designs across various devices</li>
-                </ul>
-                <p data-en="Dengan portofolio yang kuat dalam desain UI situs web dan landing page, saya memanfaatkan keterampilan saya untuk memberikan solusi digital yang berdampak yang memenuhi kebutuhan pengguna dan tujuan bisnis.">With a strong portfolio in website and landing page UI design, I leverage my skills to deliver impactful digital solutions that meet both user needs and business objectives.</p>
-            </div>
-            <button class="accordion">
-                <span data-en="Private Graphic Design Tutor - Hitaclass (Jul 2025 – Sekarang)">Private Graphic Design Tutor - Hitaclass (Jul 2025 – Present)</span>
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <div class="panel">
-                <p data-en="Di Hitaclass, saya bekerja sebagai tutor desain grafis privat, membantu individu membangun fondasi yang kuat dalam desain melalui pembelajaran satu-satu yang praktis. Kursus ini disesuaikan untuk mereka yang ingin mengembangkan keterampilan kreatif tanpa memerlukan latar belakang pendidikan formal.">At Hitaclass, I work as a private graphic design tutor, helping individuals build a strong foundation in design through one-on-one, hands-on learning. The course is tailored for those who want to develop their creative skills without needing a formal education background.</p>
-                <p data-en="Saya membuat dan memberikan pelajaran yang dipersonalisasi berdasarkan tujuan setiap siswa—meliputi prinsip-prinsip desain inti dan sesi praktik terpandu. Fokus saya adalah membantu siswa mengembangkan portofolio yang solid dan mendapatkan kepercayaan diri untuk mengejar peluang di industri kreatif.">I create and deliver personalized lessons based on each student’s goals—covering core design principles and guided practice sessions. My focus is on helping students develop a solid portfolio and gain the confidence to pursue opportunities in the creative industry.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="education" class="section-wrapper">
-    <div class="section-item">
-        <h2 data-en="Pendidikan Formal">Formal Education</h2>
-
-        <button class="accordion">
-            <span data-en="SMA Negeri 1 Palimanan (Des 2017 – Mei 2020)">SMA Negeri 1 Palimanan (Dec 2017 – May 2020)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Saya mengambil jurusan Ilmu Pengetahuan Sosial (IPS) dan aktif berpartisipasi dalam organisasi PASS (Program Apresiasi Seni Sekolah), di mana saya berkontribusi pada berbagai acara kreatif dan budaya sekolah yang meningkatkan kerja tim dan keterampilan kepemimpinan.">I majored in Social Sciences (IPS) and actively participated in the PASS (School Arts Appreciation Program) organization, where I contributed to various creative and cultural school events that enhanced teamwork and leadership skills.</p>
-        </div>
-
-        <button class="accordion">
-            <span data-en="STMIK IKMI Cirebon (Sep 2020 – Nov 2024)">STMIK IKMI Cirebon (Sep 2020 – Nov 2024)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Saya telah lulus dengan gelar Sarjana (S1) Teknik Informatika dari STMIK IKMI Cirebon. Saya berhasil menyelesaikan skripsi dan publikasi jurnal, yang berfokus pada penelitian desain UI/UX situs web pemesanan produk makanan online.">I have graduated with a Bachelor's degree (S1) in Informatics Engineering from STMIK IKMI Cirebon. I successfully completed my thesis and journal publication, which focused on researching the UI/UX design of online food product ordering websites.</p>
-        </div>
-
-        <button class="accordion">
-            <span data-en="Universitas Negeri Padang (Agu 2022 – Des 2022)">Universitas Negeri Padang (Aug 2022 – Dec 2022)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Pada semester lima, saya berkesempatan mengikuti program dari Kampus Merdeka, yaitu Pertukaran Mahasiswa Merdeka, di Universitas Negeri Padang selama satu semester. Saya memilih untuk mengambil lintas jurusan, yaitu Pendidikan Bahasa dan Sastra Indonesia serta Pendidikan Bahasa Inggris. Salah satu kegiatan paling menarik dalam program ini adalah Mata Kuliah Modul Nusantara, yang mendalami budaya Minangkabau dan aspek-aspek terkait. Melalui kegiatan ini, mahasiswa didorong untuk menjelajahi, menemukan, dan mengimplementasikan inspirasi yang mereka dapatkan, sambil memberikan kontribusi sosial kepada masyarakat di wilayah Sumatera Barat, khususnya di Kota Padang.">In the fifth semester, I had the opportunity to take part in a program from Kampus Merdeka, namely Pertukaran Mahasiswa Merdeka, at Padang State University for one semester. I chose to take cross-majors, namely Indonesian Language and Literature Education and English Language Education. One of the most engaging activities in this program was the Nusantara Module Course, which explored Minangkabau culture and related aspects. Through this activity, students were encouraged to explore, discover, and implement the inspiration they gained, while making social contributions to the community in the West Sumatra region, particularly in Padang City.</p>
-
-            <p data-en="Relawan ditugaskan untuk memberikan informasi yang komprehensif tentang KIP Kuliah, mulai dari pengertian, syarat, cara mendapatkan hingga manfaat memiliki KIP Kuliah. Tak hanya itu, relawan juga wajib memberikan motivasi agar siswa mau melanjutkan studi.">Volunteers are tasked with providing comprehensive information about KIP Kuliah, starting from the meaning, requirements, and how to get it to the benefits of having KIP Kuliah. Not only that, volunteers are also required to provide motivation so that students want to continue studying.</p>
-
-            <p data-en="Meskipun bekerja secara sukarela, tentu ada beberapa manfaat yang bisa didapatkan oleh relawan KIP Kuliah. Relawan bisa memiliki jaringan koneksi yang lebih luas, terutama dengan sesama relawan yang berasal dari berbagai daerah di Indonesia. Selain itu, relawan juga akan mendapatkan e-sertifikat pengalaman.">Even though they work voluntarily, of course there are several benefits that KIP Kuliah volunteers can get. Volunteers can have a wider network of connections, especially with fellow volunteers who come from various regions of Indonesia. Apart from that, volunteers will also get an experience e-certificate.</p>
-
-            <p data-en="Namun, hal terpenting untuk dipahami adalah bahwa relawan KIP Kuliah secara tidak langsung telah membantu menghasilkan generasi muda yang kompeten yang dapat memajukan bangsa. Jadi, relawan memiliki peran besar dalam dunia pendidikan dan dapat menjadi agen perubahan di masyarakat.">However, the most important thing to understand is that KIP Kuliah volunteers have indirectly helped produce a competent young generation who can advance the nation. So, volunteers have a big role in the world of education and can be agents of change in the community.</p>
-
-            <a href="https://drive.google.com/file/d/19gIMMRdll6EliSl7GrJmzx-1GYcQwYiX/view?usp=drive_link" class="view-cert-btn" target="_blank"><span data-en="Lihat Sertifikat">View Certificate</span></a>
-        </div>
-    </div>
-
-    <div class="section-item">
-        <h2 data-en="Pendidikan Informal">Informal Education</h2>
-
-        <button class="accordion">
-            <span data-en="Staf Manajemen Data - Digitalent Kominfo (Jul 2022)">Data Management Staff - Digitalent Kominfo (Jul 2022)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Selama pelatihan ini, peserta memperoleh kemahiran lanjutan dalam pengoperasian perangkat lunak kantor dan keterampilan lain yang diperlukan untuk pekerjaan Staf Manajemen Data. Tujuan pelatihan ini adalah menghasilkan Staf Manajemen Data yang mampu secara efektif menyelesaikan masalah atau tugas terkait kantor.">Throughout this training, participants acquire advanced proficiency in office software operation and other skills required for the Data Management Staff occupation. The training's objective is to produce Data Management Staff capable of effectively resolving office-related issues or tasks.</p>
-            <a href="https://drive.google.com/file/d/19gIMMRdll6EliSl7GrJmzx-1GYcQwYiX/view?usp=drive_link" class="view-cert-btn" target="_blank"><span data-en="Lihat Sertifikat">View Certificate</span></a>
-        </div>
-
-        <button class="accordion">
-            <span data-en="Junior Pengembang Web - Digitalent Kominfo (Jul 2023)">Junior Web Developer - Digitalent Kominfo (Jul 2023)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Saya belajar menerapkan antarmuka pengguna, menjalankan perintah pemrograman dalam format berbasis teks, grafis, dan multimedia, mengorganisasi fungsi, file, atau sumber daya pemrograman lain dengan rapi, menulis kode mengikuti pedoman dan praktik terbaik, menerapkan pemrograman terstruktur, dan memanfaatkan pustaka atau komponen yang ada.">I learned to implement user interfaces, execute programming commands in text-based, graphic, and multimedia formats, organize functions, files, or other programming resources neatly, write code following guidelines and best practices, apply structured programming, and utilize existing libraries or components.</p>
-            <a href="https://drive.google.com/file/d/19gIMMRdll6EliSl7GrJmzx-1GYcQwYiX/view?usp=drive_link" class="view-cert-btn" target="_blank"><span data-en="Lihat Sertifikat">View Certificate</span></a>
-        </div>
-
-        <button class="accordion">
-            <span data-en="Junior Desainer Grafis - Digitalent Kominfo (Agu 2023)">Junior Graphic Designer - Digitalent Kominfo (Aug 2023)</span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Sepanjang pelatihan ini, saya mengembangkan kemampuan untuk mengidentifikasi elemen visual yang diperlukan dan mendesainnya menggunakan perangkat lunak desain untuk memecahkan masalah komunikasi visual yang dihadapi klien. Keluaran pelatihan ini bertujuan untuk menghasilkan desainer grafis junior yang mampu secara efektif memberikan solusi untuk tantangan komunikasi visual.">Throughout this training, I developed the ability to identify necessary visual elements and design them using design software to solve visual communication issues faced by clients. The training's output aims to produce junior graphic designers capable of effectively providing solutions to visual communication challenges.</p>
-            <a href="https://drive.google.com/file/d/19gIMMRdll6EliSl7GrJmzx-1GYcQwYiX/view?usp=drive_link" class="view-cert-btn" target="_blank"><span data-en="Lihat Sertifikat">View Certificate</span></a>
-        </div>
-    </div>
-    
-    <div class="section-item">
-        <h2 data-en="Pengalaman Organisasi">Organization Experience</h2>
-
-        <button class="accordion">
-            <span data-en="Koordinator Band - PASS, SMA Negeri 1 Palimanan (Des 2018 – Des 2019)">
-                Band Coordinator - PASS, SMA Negeri 1 Palimanan (Dec 2018 – Dec 2019)
-            </span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Koordinator band bertanggung jawab untuk merencanakan jadwal latihan, mengembangkan konsep materi latihan, berinovasi dengan ide-ide baru, memecahkan masalah, dan menjaga komunikasi yang efektif antar anggota band.">The band coordinator is responsible for planning the practice schedule, developing concepts for practice materials, innovating with new ideas, solving problems, and maintaining effective communication between band members.</p>
-        </div>
-
-        <button class="accordion">
-            <span data-en="Kepala Divisi Perlengkapan - UKM Musik STMIK IKMI Cirebon (Mar 2021 – Mar 2023)">
-                Head of Equipment Division - UKM Music STMIK IKMI Cirebon (Mar 2021 – Mar 2023)
-            </span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Kepala divisi perlengkapan bertanggung jawab untuk mengawasi dan mengarahkan anggota untuk merawat alat musik yang tersedia.">The head of the equipment division is responsible for supervising and directing members to maintain the available musical instruments.</p>
-        </div>
-
-        <button class="accordion">
-            <span data-en="Relawan Peserta - KIP Kuliah 2022 (Jan 2022 – Sept 2022)">
-                Participant Volunteer - KIP Kuliah 2022 (Jan 2022 – Sept 2022)
-            </span>
-            <i class="fas fa-chevron-right"></i>
-        </button>
-        <div class="panel">
-            <p data-en="Relawan KIP Kuliah adalah orang-orang yang berkomitmen dan bekerja secara sukarela untuk menyukseskan program KIP Kuliah yang digagas oleh pemerintah. Tugas relawan KIP Kuliah adalah melakukan sosialisasi dan membantu siswa SMA yang kesulitan membayar biaya kuliah. Siswa yang menjadi sasaran sosialisasi oleh relawan adalah siswa SMA lulusan tahun 2019, 2021, dan 2022.">KIP Kuliah volunteers are people who are committed and work voluntarily to make the KIP Kuliah program initiated by the government a success. The task of KIP Kuliah volunteers is to carry out outreach and assist high school students who have difficulty paying for college. The students targeted for socialization by the volunteers are high school students graduating in 2019, 2021, and 2022.</p>
-
-            <p data-en="Relawan ditugaskan untuk memberikan informasi yang komprehensif tentang KIP Kuliah, mulai dari pengertian, syarat, cara mendapatkan hingga manfaat memiliki KIP Kuliah. Tak hanya itu, relawan juga wajib memberikan motivasi agar siswa mau melanjutkan studi.">Volunteers are tasked with providing comprehensive information about KIP Kuliah, starting from the meaning, requirements, and how to get it to the benefits of having KIP Kuliah. Not only that, volunteers are also required to provide motivation so that students want to continue studying.</p>
-
-            <p data-en="Meskipun bekerja secara sukarela, tentu ada beberapa manfaat yang bisa didapatkan oleh relawan KIP Kuliah. Relawan bisa memiliki jaringan koneksi yang lebih luas, terutama dengan sesama relawan yang berasal dari berbagai daerah di Indonesia. Selain itu, relawan juga akan mendapatkan e-sertifikat pengalaman.">Even though they work voluntarily, of course there are several benefits that KIP Kuliah volunteers can get. Volunteers can have a wider network of connections, especially with fellow volunteers who come from various regions of Indonesia. Apart from that, volunteers will also get an experience e-certificate.</p>
-
-            <p data-en="Namun, hal terpenting untuk dipahami adalah bahwa relawan KIP Kuliah secara tidak langsung telah membantu menghasilkan generasi muda yang kompeten yang dapat memajukan bangsa. Jadi, relawan memiliki peran besar dalam dunia pendidikan dan dapat menjadi agen perubahan di masyarakat.">However, the most important thing to understand is that KIP Kuliah volunteers have indirectly helped produce a competent young generation who can advance the nation. So, volunteers have a big role in the education world and can be agents of change in the community.</p>
-
-            <a href="https://drive.google.com/file/d/19gIMMRdll6EliSl7GrJmzx-1GYcQwYiX/view?usp=drive_link" class="view-cert-btn" target="_blank"><span data-en="Lihat Sertifikat">View Certificate</span></a>
-        </div>
-    </div>
-</div>
-
-<div id="portfolio" class="portfolio-section">
-    <h2 data-en="Portofolio">Portfolio</h2>
-    <div class="portfolio-banner">
-        
-        <div class="portfolio-banner-content">
-            <img src="img/steps-21930_512.gif" alt="Animated character" class="portfolio-banner-gif">
-            <div class="portfolio-text-wrapper">
-                <h3 data-en="Penasaran dengan karya saya?">Curious About My Work?</h3>
-                <p data-en="Jelajahi berbagai karya desain grafis dan UI/UX saya untuk melihat bagaimana saya dapat membantu Anda mencapai tujuan bisnis Anda.">Explore my various graphic and UI/UX design works to see how I can help you achieve your business goals.</p>
-                <a href="https://www.canva.com/design/DAGM856IkFg/e13DLDQnEctiQImipAxb7g/edit?utm_content=DAGM856IkFg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" class="portfolio-btn"><span data-en="Lihat Portofolio Sayao">Check My Portfolio</span></a>
-            </div>
-        </div>
-        
-        <div class="portfolio-banner-image"></div>
-    </div>
-</div>
-
-<section id="contact" class="contact-section">
-    <h2 data-en="Tertarik untuk Berkolaborasi?">Interested in Collaborating?</h2>
-    <p data-en="Mari diskusikan proyek Anda! Anda dapat menghubungi saya melalui email.">Let's discuss your project! You can reach me via email.</p>
-    <form class="contact-form" action="mailto:nursehanz101@gmail.com" method="post" enctype="text/plain">
-        <div class="form-group">
-            <label for="name"><span data-en="Nama*">Name*</span></label>
-            <input type="text" id="name" name="name" required>
-        </div>
-        <div class="form-group">
-            <label for="email"><span data-en="Alamat Email*">Email Address*</span></label>
-            <input type="email" id="email" name="email" required>
-        </div>
-        <div class="form-group">
-            <label for="message"><span data-en="Pesan*">Message*</span></label>
-            <textarea id="message" name="message" required></textarea>
-        </div>
-        <button type="submit" class="form-submit-btn"><span data-en="Kirim">Submit</span></button>
-    </form>
-</section>
-
-<footer class="site-footer">
-    <div class="social-icons">
-        <a href="https://www.linkedin.com/in/hahahahan/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://www.facebook.com/hahahahan101/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/hahahahan_101/" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@hahahahan_101" target="_blank"><i class="fab fa-youtube"></i></a>
-    </div>
-    <p><span data-en="© 2025 Nursehan Zaelani, Hak Cipta Dilindungi">© 2025 Nursehan Zaelani, All Rights Reserved</span></p>
-</footer>
-
-<div id="certModal" class="modal" onclick="if(event.target===this) closeModal()">
-    <span class="close-modal" onclick="closeModal()">&times;</span>
-    <div class="modal-content">
-        <div class="carousel-container" id="carouselContainer"></div>
-        <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
-        <span class="next" onclick="changeSlide(1)">&#10095;</span>
-        <button class="close-btn" onclick="closeModal()"><span data-en="Tutup">Close</span></button>
-    </div>
-</div>
-
-<script>
-    // Accordion
-    document.querySelectorAll(".accordion").forEach(btn => {
-        btn.addEventListener("click", function() {
-            this.classList.toggle("active");
-            const panel = this.nextElementSibling;
-            if (panel.style.display === "block") {
-                panel.style.display = "none";
-            } else {
-                panel.style.display = "block";
-            }
-        });
-    });
-
-    // Mobile Navigation Toggle
-    document.querySelector('.menu-toggle').addEventListener('click', () => {
-        document.querySelector('.mobile-menu-overlay').classList.add('open');
-    });
-
-    document.querySelector('.mobile-menu-close-btn').addEventListener('click', () => {
-        document.querySelector('.mobile-menu-overlay').classList.remove('open');
-    });
-
-    // Language switcher functionality
-    function toggleLanguage() {
-        const langTextMobile = document.getElementById('lang-text');
-        const langTextDesktop = document.getElementById('lang-text-desktop');
-        const currentLang = document.documentElement.lang;
-        const newLang = currentLang === 'id' ? 'en' : 'id';
-        
-        document.documentElement.lang = newLang;
-        
-        // Update all elements with data-en attribute
-        const translatableElements = document.querySelectorAll('[data-en]');
-        translatableElements.forEach(el => {
-            const currentText = el.textContent;
-            const enText = el.dataset.en;
+        <!-- =====================================================================
+             LAPISAN 1: TOP NAVBAR & HERO SECTION
+        ====================================================================== -->
+        <div class="bg-stonebase dark:bg-darkstone relative z-20 pb-14 sm:pb-20 shadow-[0_12px_30px_-15px_rgba(0,0,0,0.04)] transition-colors duration-300">
             
-            el.textContent = enText;
-            el.dataset.en = currentText;
+            <!-- 1. TOP NAVBAR -->
+            <header class="px-5 sm:px-10 pt-6 sm:pt-8 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    
+                    <!-- Text-only wordmark -->
+                    <a href="#top" aria-label="Beranda Nursehan Zaelani"
+                       class="font-display font-bold text-base sm:text-lg tracking-[-0.04em] text-charcoal dark:text-stonebase hover:opacity-70 transition-opacity">
+                        Nursehan Zaelani
+                    </a>
+
+                    <!-- Kanan: Menu Navigasi + Toggle Bahasa (ID/EN) + Toggle Dark/Light Mode -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                        <nav aria-label="Navigasi Utama" class="flex items-center gap-3 sm:gap-5 text-xs sm:text-[13px] font-medium text-charcoal/80 dark:text-stonebase/80">
+                            <a href="#about" data-i18n="navAbout" class="hover:text-charcoal dark:hover:text-white transition-colors">Tentang</a>
+                            <a href="#services" data-i18n="navServices" class="hover:text-charcoal dark:hover:text-white transition-colors">Layanan</a>
+                            <a href="#projects" data-i18n="navProjects" class="hover:text-charcoal dark:hover:text-white transition-colors">Portofolio</a>
+                            <a href="#contact" data-i18n="navContact" class="hover:text-charcoal dark:hover:text-white transition-colors">Kontak</a>
+                        </nav>
+
+                        <!-- Kontrol Bahasa & Tema -->
+                        <div class="flex items-center gap-1.5">
+                            <!-- Pill Toggle Bahasa (ID | EN) -->
+                            <div class="inline-flex items-center p-0.5 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline shadow-2xs" role="group" aria-label="Pilih Bahasa">
+                                <button 
+                                    type="button" 
+                                    id="lang-id-btn"
+                                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer bg-charcoal text-white dark:bg-stonebase dark:text-charcoal"
+                                >
+                                    ID
+                                </button>
+                                <button 
+                                    type="button" 
+                                    id="lang-en-btn"
+                                    class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer text-muted hover:text-charcoal dark:hover:text-white"
+                                >
+                                    EN
+                                </button>
+                            </div>
+
+                            <!-- Tombol Dark Mode / Light Mode -->
+                            <button 
+                                type="button" 
+                                id="theme-toggle-btn"
+                                aria-label="Ganti Tema Terang atau Gelap"
+                                class="w-8 h-8 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase hover:bg-charcoal hover:text-white dark:hover:bg-stonebase dark:hover:text-charcoal flex items-center justify-center shadow-2xs transition-all duration-200 cursor-pointer active:scale-95"
+                            >
+                                <i data-lucide="moon" id="theme-icon-moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+                                <i data-lucide="sun" id="theme-icon-sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- 2. HERO SECTION -->
+            <section class="px-5 sm:px-10 pt-10 sm:pt-14 pb-2 text-center max-w-3xl mx-auto">
+                
+                <!-- Foto Profil Lingkaran Monochrome + Lencana Nama Melayang Miring -->
+                <div class="relative inline-flex items-center justify-center mb-7">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white dark:bg-darkcard p-1 border border-[#E2E1DD] dark:border-darkhairline shadow-sm">
+                        <!-- Anda dapat mengganti src gambar ini dengan URL foto profil Anda -->
+                        <img 
+                            src="img/sehan.png" 
+                            alt="Foto Profil Nursehan Zaelani" 
+                            onerror="this.src='https://placehold.co/200x200/1C1C1C/FFFFFF?text=NZ'"
+                            class="w-full h-full object-cover rounded-full grayscale contrast-110"
+                        >
+                    </div>
+
+                    <!-- Lencana Pill Putih Miring (Floating Badge) -->
+                    <div class="absolute -right-24 sm:-right-28 top-1/2 -translate-y-1/2 -rotate-6 bg-white dark:bg-darkcard px-3.5 py-1.5 rounded-full border border-[#E6E5E1] dark:border-darkhairline shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                        <span class="text-[11px] sm:text-xs font-semibold text-charcoal dark:text-stonebase tracking-tight">Haloooooo......</span>
+                        <span class="text-xs" role="img" aria-label="wave">👋</span>
+                    </div>
+                </div>
+
+                <!-- Eyebrow identitas profesional -->
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-muted mb-4">
+                    Graphic Design <span class="mx-1.5 opacity-50">/</span> UI/UX Design <span class="mx-1.5 opacity-50">/</span> Digital Portfolio
+                </p>
+
+                <!-- Headline Utama Two-Tone sesuai CV -->
+                <h1 id="hero-headline" class="font-display font-bold text-3xl sm:text-5xl md:text-[56px] tracking-tight leading-[1.15] text-charcoal dark:text-stonebase mb-4">
+                    <span class="text-muted">Mengubah ide</span> menjadi visual bermakna <span class="text-muted">dan pengalaman digital yang intuitif.</span>
+                </h1>
+
+                <!-- Subtitle Role & Lokasi dari CV -->
+                <p data-i18n="heroSubtitle" class="text-xs sm:text-sm font-medium text-muted mb-8">
+                    Graphic Designer &amp; UI/UX Designer berdomisili di Cirebon, West Java, Indonesia.
+                </p>
+
+                <!-- Tombol Utama Gelap/Terang (Pill Button) -->
+                <div class="flex justify-center">
+                    <a 
+                        href="#projects" 
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-charcoal dark:bg-stonebase hover:bg-black dark:hover:bg-white text-white dark:text-charcoal text-xs sm:text-sm font-medium shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                        <span data-i18n="heroCta">Jelajahi Karya</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </section>
+        </div>
+
+        <!-- =====================================================================
+             LAPISAN 2: ABOUT SINGKAT + TOMBOL CV & TOOLS STRIP
+        ====================================================================== -->
+        <section id="about" class="bg-white dark:bg-darkcard pt-16 pb-12 sm:pt-20 sm:pb-14 px-5 sm:px-10 relative z-10 border-b border-hairline/80 dark:border-darkhairline shadow-[0_12px_30px_-15px_rgba(0,0,0,0.03)] transition-colors duration-300">
+            <div class="max-w-3xl mx-auto text-center">
+                
+                <!-- Lencana Pill Divider "About Me" -->
+                <p data-i18n="aboutBadge" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3">Tentang Saya</p>
+
+                <!-- Headline Prinsip Desain dari CV -->
+                <h2 id="about-headline" class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.18] text-charcoal dark:text-stonebase mb-4">
+                    Desain yang bermakna dimulai dari <span class="text-muted">ide yang jelas dan tujuan yang tepat.</span>
+                </h2>
+
+                <!-- Ringkasan Singkat Tentang Saya & Pengalaman Kerja dari CV -->
+                <p id="about-desc" class="text-sm sm:text-[15px] text-charcoal/80 dark:text-stonebase/80 leading-relaxed mb-7 max-w-2xl mx-auto">
+                    Saya <strong class="font-semibold text-charcoal dark:text-white">Nursehan Zaelani</strong>, seorang <strong class="font-semibold text-charcoal dark:text-white">Graphic Designer</strong> dan <strong class="font-semibold text-charcoal dark:text-white">UI/UX Designer</strong> yang senang mengubah ide menjadi komunikasi visual yang kuat dan pengalaman digital yang mudah digunakan. Saya mengerjakan beragam kebutuhan desain, mulai dari konten media sosial, materi pemasaran, banner, dan layout hingga wireframe, user flow, serta prototipe antarmuka. Dalam setiap proyek, saya menggabungkan kreativitas, ketelitian visual, dan pendekatan yang berpusat pada pengguna.
+                </p>
+
+                <!-- =============================================================
+                     TOMBOL LINK KE CV (DI BAGIAN ABOUT)
+                     PANDUAN EDIT: Ganti href="https://example.com/cv-nursehan-zaelani"
+                     dengan URL Google Drive / PDF CV Anda.
+                ============================================================== -->
+                <div class="mb-10">
+                    <a 
+                        href="https://example.com/cv-nursehan-zaelani" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        data-placeholder-link="CV"
+                        class="placeholder-link-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-stonebase dark:bg-darkstone hover:bg-charcoal dark:hover:bg-stonebase text-charcoal dark:text-stonebase hover:text-white dark:hover:text-charcoal border border-[#E2E1DD] dark:border-darkhairline text-xs sm:text-sm font-semibold transition-all duration-200"
+                    >
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span data-i18n="aboutCvBtn">Lihat / Unduh CV</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SERVICES / WHAT I DO -->
+        <section id="services" class="bg-stonebase dark:bg-darkstone px-5 sm:px-10 py-16 sm:py-20 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3" data-i18n="servicesBadge">Yang Saya Kerjakan</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.18] mb-4" data-i18n="servicesHeadline">Ide kreatif, diwujudkan melalui desain yang tepat guna.</h2>
+                    <p class="text-sm sm:text-[15px] text-muted leading-[1.75]" data-i18n="servicesIntro">Saya membantu menerjemahkan kebutuhan menjadi solusi visual dan digital yang terarah.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <article class="bg-white dark:bg-darkcard rounded-[24px] p-6 sm:p-7 border border-hairline dark:border-darkhairline">
+                        <div class="w-11 h-11 rounded-xl bg-stonebase dark:bg-darkstone flex items-center justify-center mb-5"><i data-lucide="palette" class="w-5 h-5"></i></div>
+                        <p class="text-[11px] font-semibold text-muted mb-2">01 / VISUAL</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl leading-snug mb-3" data-i18n="serviceGraphicTitle">Graphic Design</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-[1.75] mb-4" data-i18n="serviceGraphicDesc">Membangun komunikasi visual yang menarik, konsisten, dan sesuai dengan karakter brand.</p>
+                        <ul class="text-xs text-charcoal/75 dark:text-stonebase/75 space-y-2 list-disc pl-4">
+                            <li data-i18n="serviceGraphic1">Konten media sosial & materi promosi</li>
+                            <li data-i18n="serviceGraphic2">Brosur, banner & layout</li>
+                            <li data-i18n="serviceGraphic3">Infografik & presentasi</li>
+                        </ul>
+                    </article>
+                    <article class="bg-white dark:bg-darkcard rounded-[24px] p-6 sm:p-7 border border-hairline dark:border-darkhairline">
+                        <div class="w-11 h-11 rounded-xl bg-stonebase dark:bg-darkstone flex items-center justify-center mb-5"><i data-lucide="panels-top-left" class="w-5 h-5"></i></div>
+                        <p class="text-[11px] font-semibold text-muted mb-2">02 / EXPERIENCE</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl leading-snug mb-3" data-i18n="serviceUiTitle">UI/UX Design</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-[1.75] mb-4" data-i18n="serviceUiDesc">Merancang antarmuka digital yang terstruktur, mudah dipahami, dan nyaman digunakan.</p>
+                        <ul class="text-xs text-charcoal/75 dark:text-stonebase/75 space-y-2 list-disc pl-4">
+                            <li data-i18n="serviceUi1">Website & landing page UI</li>
+                            <li data-i18n="serviceUi2">Wireframe & prototipe</li>
+                            <li data-i18n="serviceUi3">User flow & struktur informasi</li>
+                        </ul>
+                    </article>
+                    <article class="bg-white dark:bg-darkcard rounded-[24px] p-6 sm:p-7 border border-hairline dark:border-darkhairline">
+                        <div class="w-11 h-11 rounded-xl bg-stonebase dark:bg-darkstone flex items-center justify-center mb-5"><i data-lucide="lightbulb" class="w-5 h-5"></i></div>
+                        <p class="text-[11px] font-semibold text-muted mb-2">03 / IDEATION</p>
+                        <h3 class="font-display font-bold text-lg sm:text-xl leading-snug mb-3" data-i18n="serviceCreativeTitle">Creative & Research</h3>
+                        <p class="text-sm sm:text-[15px] text-muted leading-[1.75] mb-4" data-i18n="serviceCreativeDesc">Mengembangkan arah kreatif melalui eksplorasi, riset, dan pemecahan masalah desain.</p>
+                        <ul class="text-xs text-charcoal/75 dark:text-stonebase/75 space-y-2 list-disc pl-4">
+                            <li data-i18n="serviceCreative1">Riset referensi & visual</li>
+                            <li data-i18n="serviceCreative2">Eksplorasi ide & konsep</li>
+                            <li data-i18n="serviceCreative3">Evaluasi dan penyempurnaan desain</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             LAPISAN 3: SECTION PROJECT (3 KOTAK PORTOFOLIO YANG BISA DIKLIK)
+        ====================================================================== -->
+        <section id="projects" class="bg-white dark:bg-darkcard px-5 sm:px-10 py-16 sm:py-24 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                
+                <p data-i18n="projectsBadge" class="text-center text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3">Karya &amp; Portofolio Pilihan</p>
+
+                <!-- Headline Two-Tone Tengah -->
+                <h2 id="projects-headline" class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-center tracking-tight leading-[1.18] text-charcoal dark:text-stonebase max-w-xl mx-auto mb-10 sm:mb-12">
+                    Jelajahi karya saya <span class="text-muted">di bidang desain grafis, UI/UX, dan</span> proyek digital.
+                </h2>
+
+                <div class="w-12 h-px bg-charcoal/20 dark:bg-stonebase/25 mx-auto mb-10 sm:mb-12"></div>
+
+                <!-- =============================================================
+                     3 KOTAK PORTOFOLIO (RESPONSIF: 1 KOLOM DI HP, 3 KOLOM DI DESKTOP)
+                ============================================================== -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+                    <!-- =========================================================
+                         KOTAK 1: PORTOFOLIO DESIGN GRAFIS
+                         Tautan default diambil dari CV Anda (https://bit.ly/portosehan_182).
+                    ========================================================== -->
+                    <a 
+                        href="https://bit.ly/portosehan_182" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="group bg-white/80 dark:bg-darkcard/90 hover:bg-white dark:hover:bg-darkcard rounded-[26px] p-6 sm:p-7 border border-[#E5E4E0] dark:border-darkhairline hover:border-charcoal/30 dark:hover:border-stonebase/30 shadow-2xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-stonebase dark:bg-darkstone border border-[#E5E4E0] dark:border-darkhairline flex items-center justify-center text-charcoal dark:text-stonebase group-hover:bg-charcoal group-hover:text-white dark:group-hover:bg-stonebase dark:group-hover:text-charcoal transition-colors">
+                                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-charcoal dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </div>
+
+                            <span class="inline-block text-[11px] font-medium text-muted mb-1.5">
+                                Illustrator &bull; Photoshop
+                            </span>
+
+                            <h3 data-i18n="card1Title" class="font-display font-bold text-base sm:text-lg text-charcoal dark:text-stonebase mb-2.5">
+                                Portofolio Design Grafis
+                            </h3>
+
+                            <p data-i18n="card1Desc" class="text-xs sm:text-[13px] text-muted leading-relaxed">
+                                Koleksi desain brosur, X-banner, ad banner, materi promosi media sosial, dan identitas visual untuk meningkatkan daya tarik brand.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-hairline/70 dark:border-darkhairline flex items-center justify-between text-xs font-semibold text-charcoal dark:text-stonebase">
+                            <span data-i18n="card1Action">Buka Portofolio</span>
+                            <span>&rarr;</span>
+                        </div>
+                    </a>
+
+                    <!-- =========================================================
+                         KOTAK 2: PORTOFOLIO UI DESIGN WEBSITE
+                         PANDUAN EDIT: Ganti href="https://example.com/ui-website-portfolio"
+                         dengan link Figma, Behance, atau Dribbble desain UI website Anda.
+                    ========================================================== -->
+                    <a 
+                        href="https://example.com/ui-website-portfolio" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        data-placeholder-link="Portofolio UI Design Website"
+                        class="placeholder-link-btn group bg-white/80 dark:bg-darkcard/90 hover:bg-white dark:hover:bg-darkcard rounded-[26px] p-6 sm:p-7 border border-[#E5E4E0] dark:border-darkhairline hover:border-charcoal/30 dark:hover:border-stonebase/30 shadow-2xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-stonebase dark:bg-darkstone border border-[#E5E4E0] dark:border-darkhairline flex items-center justify-center text-charcoal dark:text-stonebase group-hover:bg-charcoal group-hover:text-white dark:group-hover:bg-stonebase dark:group-hover:text-charcoal transition-colors">
+                                    <i data-lucide="layout" class="w-4 h-4"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-charcoal dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </div>
+
+                            <span class="inline-block text-[11px] font-medium text-muted mb-1.5">
+                                Figma &bull; Web &amp; Landing Page UI
+                            </span>
+
+                            <h3 data-i18n="card2Title" class="font-display font-bold text-base sm:text-lg text-charcoal dark:text-stonebase mb-2.5">
+                                Portofolio UI Design Website
+                            </h3>
+
+                            <p data-i18n="card2Desc" class="text-xs sm:text-[13px] text-muted leading-relaxed">
+                                Perancangan tampilan antarmuka (UI) website dan landing page yang modern, estetis, rapi, serta konsisten secara visual menggunakan Figma.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-hairline/70 dark:border-darkhairline flex items-center justify-between text-xs font-semibold text-charcoal dark:text-stonebase">
+                            <span data-i18n="card2Action">Buka Portofolio</span>
+                            <span>&rarr;</span>
+                        </div>
+                    </a>
+
+                    <!-- =========================================================
+                         KOTAK 3: PROJECT LAINNYA
+                         PANDUAN EDIT: Ganti href="https://example.com/other-projects"
+                         dengan link GitHub, Website Live, atau arsip proyek lainnya.
+                    ========================================================== -->
+                    <a 
+                        href="https://example.com/other-projects" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        data-placeholder-link="Project Lainnya"
+                        class="placeholder-link-btn group bg-white/80 dark:bg-darkcard/90 hover:bg-white dark:hover:bg-darkcard rounded-[26px] p-6 sm:p-7 border border-[#E5E4E0] dark:border-darkhairline hover:border-charcoal/30 dark:hover:border-stonebase/30 shadow-2xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-stonebase dark:bg-darkstone border border-[#E5E4E0] dark:border-darkhairline flex items-center justify-center text-charcoal dark:text-stonebase group-hover:bg-charcoal group-hover:text-white dark:group-hover:bg-stonebase dark:group-hover:text-charcoal transition-colors">
+                                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-charcoal dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </div>
+
+                            <span class="inline-block text-[11px] font-medium text-muted mb-1.5">
+                                Web Dev &bull; Digital Projects
+                            </span>
+
+                            <h3 data-i18n="card3Title" class="font-display font-bold text-base sm:text-lg text-charcoal dark:text-stonebase mb-2.5">
+                                Project Lainnya
+                            </h3>
+
+                            <p data-i18n="card3Desc" class="text-xs sm:text-[13px] text-muted leading-relaxed">
+                                Implementasi antarmuka web (Junior Web Developer), pengelolaan data terstruktur, serta berbagai proyek kreatif dan kolaborasi lainnya.
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-hairline/70 dark:border-darkhairline flex items-center justify-between text-xs font-semibold text-charcoal dark:text-stonebase">
+                            <span data-i18n="card3Action">Buka Project</span>
+                            <span>&rarr;</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- DESIGN PROCESS -->
+        <section class="bg-stonebase dark:bg-darkstone px-5 sm:px-10 py-16 sm:py-20 border-t border-hairline dark:border-darkhairline transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                <div class="max-w-2xl mb-10">
+                    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3" data-i18n="processBadge">Cara Saya Bekerja</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.18] mb-4" data-i18n="processHeadline">Proses yang terarah, dari memahami hingga menyempurnakan.</h2>
+                    <p class="text-sm sm:text-[15px] text-muted leading-[1.75]" data-i18n="processIntro">Setiap proyek memiliki kebutuhan yang berbeda. Saya menggunakan proses ini sebagai panduan agar keputusan desain tetap relevan dengan tujuan.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <span class="font-display text-2xl font-bold text-muted/60">01</span>
+                        <h3 class="font-display font-bold mt-3 mb-2" data-i18n="process1Title">Discover</h3>
+                        <p class="text-xs text-muted leading-relaxed" data-i18n="process1Desc">Memahami tujuan, kebutuhan, dan konteks dari tantangan desain.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <span class="font-display text-2xl font-bold text-muted/60">02</span>
+                        <h3 class="font-display font-bold mt-3 mb-2" data-i18n="process2Title">Explore</h3>
+                        <p class="text-xs text-muted leading-relaxed" data-i18n="process2Desc">Mengumpulkan referensi dan mengeksplorasi arah visual maupun ide.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <span class="font-display text-2xl font-bold text-muted/60">03</span>
+                        <h3 class="font-display font-bold mt-3 mb-2" data-i18n="process3Title">Create</h3>
+                        <p class="text-xs text-muted leading-relaxed" data-i18n="process3Desc">Mewujudkan konsep menjadi desain, layout, wireframe, atau prototipe.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <span class="font-display text-2xl font-bold text-muted/60">04</span>
+                        <h3 class="font-display font-bold mt-3 mb-2" data-i18n="process4Title">Refine</h3>
+                        <p class="text-xs text-muted leading-relaxed" data-i18n="process4Desc">Meninjau detail, menyempurnakan konsistensi, dan menyiapkan hasil akhir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS & TOOLS -->
+        <section class="bg-white dark:bg-darkcard px-5 sm:px-10 py-16 sm:py-20 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-10 md:gap-14 items-start">
+                <div>
+                    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3" data-i18n="skillsBadge">Kemampuan & Perangkat</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.18] mb-4" data-i18n="skillsHeadline">Perpaduan kreativitas dan keterampilan teknis.</h2>
+                    <p class="text-sm sm:text-[15px] text-muted leading-[1.75]" data-i18n="skillsIntro">Saya memilih pendekatan dan tools berdasarkan kebutuhan proyek, bukan sekadar mengikuti tren visual.</p>
+                </div>
+                <div class="space-y-5">
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <h3 class="font-display font-bold text-sm mb-3" data-i18n="skillsVisual">Visual Communication</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-chip">Graphic Design</span><span class="skill-chip">Layout & Composition</span><span class="skill-chip">Social Media Design</span><span class="skill-chip">Infographic</span><span class="skill-chip">Creative Ideation</span>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <h3 class="font-display font-bold text-sm mb-3" data-i18n="skillsProduct">UI/UX & Digital Product</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-chip">UI Design</span><span class="skill-chip">UX Fundamentals</span><span class="skill-chip">Wireframing</span><span class="skill-chip">Prototyping</span><span class="skill-chip">User Flow</span>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-darkcard p-5 border border-hairline dark:border-darkhairline">
+                        <h3 class="font-display font-bold text-sm mb-3" data-i18n="skillsTools">Tools</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-chip">Figma</span><span class="skill-chip">Adobe Illustrator</span><span class="skill-chip">Adobe Photoshop</span><span class="skill-chip">Canva</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <section id="experience" class="bg-stonebase dark:bg-darkstone px-5 sm:px-10 py-16 sm:py-20 border-t border-hairline dark:border-darkhairline transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                <div class="max-w-2xl mb-9 sm:mb-11">
+                    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3" data-i18n="experienceBadge">Pengalaman Profesional</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight leading-[1.18] mb-3" data-i18n="experienceHeadline">Pengalaman profesional dalam desain visual dan antarmuka digital.</h2>
+                    <p class="text-sm sm:text-[15px] text-muted leading-[1.75]" data-i18n="experienceDesc">Saya terlibat dalam kebutuhan desain digital dan pemasaran, mulai dari pengembangan visual hingga perancangan tampilan website yang intuitif.</p>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Tecnolica -->
+                    <article class="rounded-2xl border border-hairline dark:border-darkhairline bg-stonebase/40 dark:bg-darkstone/30 p-5 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-xl bg-white dark:bg-darkcard border border-hairline dark:border-darkhairline flex items-center justify-center">
+                                    <i data-lucide="monitor-smartphone" class="w-6 h-6 text-charcoal dark:text-stonebase"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg sm:text-xl md:text-2xl leading-tight" data-i18n="exp1Role">Graphic &amp; UI Designer Website</h3>
+                                    <p class="text-sm font-semibold mt-1" data-i18n="exp1Company">PT Tecnolica Malini Kayya</p>
+                                    <p class="text-xs text-muted mt-1" data-i18n="exp1Meta">Remote · Purnawaktu</p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right sm:pt-1">
+                                <p class="text-sm font-semibold" data-i18n="exp1Period">Maret 2025 – Sekarang</p>
+                                <p class="text-xs text-muted mt-1" data-i18n="exp1Duration">1 tahun 9 bulan</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-hairline dark:border-darkhairline pt-5">
+                            <p class="text-sm leading-relaxed text-muted mb-4" data-i18n="exp1Summary">Berperan dalam mendukung pertumbuhan bisnis kecil dan menengah melalui pembuatan aset digital yang menarik secara visual serta antarmuka website yang intuitif untuk memperkuat kehadiran online klien.</p>
+                            <h4 class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-3" data-i18n="responsibilitiesLabel">Tanggung Jawab</h4>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp1Task1">Merancang layout website dalam format JPG dan PSD untuk kebutuhan review klien.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp1Task2">Membuat materi iklan digital, banner website, dan aset pemasaran digital lainnya.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp1Task3">Menerapkan prinsip UI/UX untuk meningkatkan engagement melalui desain yang efektif dan mudah digunakan.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp1Task4">Menerjemahkan tujuan pemasaran menjadi visual dan desain antarmuka berkualitas.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp1Task5">Membuat komponen UI yang bersih, konsisten, responsif, dan selaras dengan identitas brand klien.</span></li>
+                            </ul>
+                            <p class="text-sm leading-relaxed text-muted mt-4" data-i18n="exp1Closing">Menggabungkan kebutuhan pengguna dan tujuan bisnis untuk menghasilkan solusi digital yang fungsional dan berdampak.</p>
+                        </div>
+                    </article>
+
+                    <!-- Setia Kawan Motor -->
+                    <article class="rounded-2xl border border-hairline dark:border-darkhairline bg-stonebase/40 dark:bg-darkstone/30 p-5 sm:p-7">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-xl bg-white dark:bg-darkcard border border-hairline dark:border-darkhairline flex items-center justify-center">
+                                    <i data-lucide="palette" class="w-6 h-6 text-charcoal dark:text-stonebase"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg sm:text-xl md:text-2xl leading-tight" data-i18n="exp2Role">Graphic Designer</h3>
+                                    <p class="text-sm font-semibold mt-1" data-i18n="exp2Company">Setia Kawan Motor</p>
+                                    <p class="text-xs text-muted mt-1" data-i18n="exp2Meta">On-site · Cirebon, Jawa Barat</p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right sm:pt-1">
+                                <p class="text-sm font-semibold" data-i18n="exp2Period">April 2024 – Sekarang</p>
+                                <p class="text-xs text-muted mt-1" data-i18n="exp2Duration">2 tahun 8 bulan</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-hairline dark:border-darkhairline pt-5">
+                            <p class="text-sm leading-relaxed text-muted mb-4" data-i18n="exp2Summary">Mendukung aktivitas pemasaran perusahaan melalui pembuatan desain visual yang menarik dan materi promosi untuk membantu komunikasi brand kepada pelanggan.</p>
+                            <h4 class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-muted mb-3" data-i18n="responsibilitiesLabel">Tanggung Jawab</h4>
+                            <ul class="space-y-2 text-sm leading-relaxed">
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp2Task1">Mendesain brosur, X-banner, dan berbagai materi promosi.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp2Task2">Membuat konten media sosial untuk meningkatkan brand awareness.</span></li>
+                                <li class="flex gap-2.5"><span class="text-emerald-500 shrink-0">✓</span><span data-i18n="exp2Task3">Menjaga konsistensi desain di berbagai kanal pemasaran.</span></li>
+                            </ul>
+                            <p class="text-sm leading-relaxed text-muted mt-4" data-i18n="exp2Closing">Mendukung penguatan identitas brand dan menarik perhatian calon pelanggan melalui komunikasi visual yang efektif.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             LAPISAN 4: CONTACT, CTA FINAL & FOOTER
+        ====================================================================== -->
+        <div class="bg-white dark:bg-darkcard shadow-[0_-12px_30px_-15px_rgba(0,0,0,0.03)] transition-colors duration-300">
+            
+            <!-- Contact & CTA Final -->
+            <section id="contact" class="px-5 sm:px-10 pt-16 sm:pt-24 pb-16 sm:pb-20 text-center max-w-2xl mx-auto">
+                
+                <!-- Lingkaran Lembut dengan Ikon Jabat Tangan -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-darkcard border border-[#E6E5E1] dark:border-darkhairline flex items-center justify-center mx-auto mb-7 text-charcoal dark:text-stonebase">
+                    <span class="handshake-mark" aria-label="Handshake icon" role="img"></span>
+                </div>
+
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mb-3">Let’s Connect</p>
+
+                <!-- Headline CTA Final -->
+                <h2 id="cta-headline" class="font-display font-bold text-3xl sm:text-5xl md:text-[52px] tracking-tight leading-[1.12] text-charcoal dark:text-stonebase mb-4">
+                    Ceritakan <span class="text-muted">tentang proyek</span> Anda berikutnya
+                </h2>
+
+                <!-- Subtext Ketersediaan Kerja -->
+                <p data-i18n="ctaSubtitle" class="text-xs sm:text-sm text-muted mb-8">
+                    Tersedia untuk proyek freelance, kerja remote, dan kolaborasi kreatif.
+                </p>
+
+                <!-- Dua Tombol Pill Berdampingan (Email Me & WhatsApp sesuai CV) -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <!-- Tombol Utama: Email Me (nursehanz101@gmail.com) -->
+                    <a 
+                        href="mailto:nursehanz101@gmail.com" 
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-charcoal dark:bg-stonebase hover:bg-black dark:hover:bg-white text-white dark:text-charcoal text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span data-i18n="ctaEmail">Email Saya</span>
+                    </a>
+
+                    <!-- Tombol Sekunder: WhatsApp (0896-0230-7535 -> 6289602307535) -->
+                    <a 
+                        href="https://wa.me/6289602307535" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white dark:bg-darkstone hover:bg-stonebase dark:hover:bg-darkhairline text-charcoal dark:text-stonebase border border-[#E2E1DD] dark:border-darkhairline text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
+                    >
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="px-5 sm:px-10 py-7 border-t border-hairline dark:border-darkhairline">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+                    <p data-i18n="footerRights">&copy; 2026 Nursehan Zaelani. Hak cipta dilindungi.</p>
+                    
+                    <div class="flex items-center gap-2.5 font-medium text-charcoal/80 dark:text-stonebase/80">
+                        <a href="https://www.linkedin.com/search/results/all/?keywords=Nursehan%20Zaelani" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">LinkedIn</a>
+                        <span class="text-muted/60">/</span>
+                        <a href="https://bit.ly/portosehan_182" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">Design Portfolio</a>
+                        <span class="text-muted/60">/</span>
+                        <a href="https://wa.me/6289602307535" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">WhatsApp</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- =========================================================================
+         NOTIFIKASI TOAST MINIMALIS (Pengganti alert)
+    ========================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-xs sm:max-w-sm">
+        <div class="rounded-2xl bg-charcoal dark:bg-stonebase text-white dark:text-charcoal px-5 py-3.5 shadow-xl flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0 mt-0.5"></i>
+            <div>
+                <p id="toast-title" class="text-xs font-semibold">Berhasil</p>
+                <p id="toast-message" class="text-[11px] text-white/80 dark:text-charcoal/80 mt-0.5 leading-relaxed">Pesan notifikasi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT INTERAKTIVITAS (DARK/LIGHT MODE + BAHASA ID/EN + COPY + TOAST)
+    ========================================================================== -->
+    <script>
+        // Render ikon Lucide dengan pengecekan agar aman dari ReferenceError
+        function initLucideIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLucideIcons);
+        } else {
+            initLucideIcons();
+        }
+
+        // ---------------------------------------------------------------------
+        // 1. KAMUS TERJEMAHAN (BAHASA INDONESIA & ENGLISH)
+        // ---------------------------------------------------------------------
+        const translations = {
+            id: {
+                navAbout: 'Tentang',
+                navProjects: 'Portofolio',
+                navContact: 'Kontak',
+                heroHeadline: '<span class="text-muted">Mengubah ide</span> menjadi visual bermakna <span class="text-muted">dan pengalaman digital yang intuitif.</span>',
+                heroSubtitle: 'Graphic Designer & UI/UX Designer berdomisili di Cirebon, Indonesia.',
+                heroCta: 'Jelajahi Karya',
+                aboutBadge: 'Tentang Saya',
+                aboutHeadline: 'Desain yang bermakna dimulai dari <span class="text-muted">ide yang jelas dan tujuan yang tepat.</span>',
+                aboutDesc: 'Saya <strong class="font-semibold text-charcoal dark:text-white">Nursehan Zaelani</strong>, seorang <strong class="font-semibold text-charcoal dark:text-white">Graphic Designer</strong> dan <strong class="font-semibold text-charcoal dark:text-white">UI/UX Designer</strong> yang senang mengubah ide menjadi komunikasi visual yang kuat dan pengalaman digital yang mudah digunakan. Saya mengerjakan beragam kebutuhan desain, mulai dari konten media sosial, materi pemasaran, banner, dan layout hingga wireframe, user flow, serta prototipe antarmuka. Dalam setiap proyek, saya menggabungkan kreativitas, ketelitian visual, dan pendekatan yang berpusat pada pengguna.',
+                aboutCvBtn: 'Lihat / Unduh CV',
+                projectsHeadline: 'Jelajahi karya saya <span class="text-muted">di bidang desain grafis, UI/UX, dan</span> proyek digital.',
+                projectsBadge: 'Karya & Portofolio Pilihan',
+                card1Title: 'Portofolio Design Grafis',
+                card1Desc: 'Koleksi desain brosur, X-banner, ad banner, materi promosi media sosial, dan identitas visual untuk meningkatkan daya tarik brand.',
+                card1Action: 'Buka Portofolio',
+                card2Title: 'Portofolio UI Design Website',
+                card2Desc: 'Perancangan tampilan antarmuka (UI) website dan landing page yang modern, estetis, rapi, serta konsisten secara visual menggunakan Figma.',
+                card2Action: 'Buka Portofolio',
+                card3Title: 'Project Lainnya',
+                card3Desc: 'Implementasi antarmuka web (Junior Web Developer), pengelolaan data terstruktur, serta berbagai proyek kreatif dan kolaborasi lainnya.',
+                card3Action: 'Buka Project',
+                ctaHeadline: 'Ceritakan <span class="text-muted">tentang proyek</span> Anda berikutnya',
+                ctaSubtitle: 'Tersedia untuk proyek freelance, kerja remote, dan kolaborasi kreatif.',
+                ctaEmail: 'Email Saya',
+                footerRights: '© 2026 Nursehan Zaelani. Hak cipta dilindungi.',
+
+                navServices: 'Layanan',
+                servicesBadge: 'Yang Saya Kerjakan',
+                servicesHeadline: 'Ide kreatif, diwujudkan melalui desain yang tepat guna.',
+                servicesIntro: 'Saya membantu menerjemahkan kebutuhan menjadi solusi visual dan digital yang terarah.',
+                serviceGraphicTitle: 'Graphic Design',
+                serviceGraphicDesc: 'Membangun komunikasi visual yang menarik, konsisten, dan sesuai dengan karakter brand.',
+                serviceGraphic1: 'Konten media sosial & materi promosi',
+                serviceGraphic2: 'Brosur, banner & layout',
+                serviceGraphic3: 'Infografik & presentasi',
+                serviceUiTitle: 'UI/UX Design',
+                serviceUiDesc: 'Merancang antarmuka digital yang terstruktur, mudah dipahami, dan nyaman digunakan.',
+                serviceUi1: 'Website & landing page UI',
+                serviceUi2: 'Wireframe & prototipe',
+                serviceUi3: 'User flow & struktur informasi',
+                serviceCreativeTitle: 'Creative & Research',
+                serviceCreativeDesc: 'Mengembangkan arah kreatif melalui eksplorasi, riset, dan pemecahan masalah desain.',
+                serviceCreative1: 'Riset referensi & visual',
+                serviceCreative2: 'Eksplorasi ide & konsep',
+                serviceCreative3: 'Evaluasi dan penyempurnaan desain',
+                processBadge: 'Cara Saya Bekerja',
+                processHeadline: 'Proses yang terarah, dari memahami hingga menyempurnakan.',
+                processIntro: 'Setiap proyek memiliki kebutuhan yang berbeda. Saya menggunakan proses ini sebagai panduan agar keputusan desain tetap relevan dengan tujuan.',
+                process1Title: 'Discover',
+                process1Desc: 'Memahami tujuan, kebutuhan, dan konteks dari tantangan desain.',
+                process2Title: 'Explore',
+                process2Desc: 'Mengumpulkan referensi dan mengeksplorasi arah visual maupun ide.',
+                process3Title: 'Create',
+                process3Desc: 'Mewujudkan konsep menjadi desain, layout, wireframe, atau prototipe.',
+                process4Title: 'Refine',
+                process4Desc: 'Meninjau detail, menyempurnakan konsistensi, dan menyiapkan hasil akhir.',
+                skillsBadge: 'Kemampuan & Perangkat',
+                skillsHeadline: 'Perpaduan kreativitas dan keterampilan teknis.',
+                skillsIntro: 'Saya memilih pendekatan dan tools berdasarkan kebutuhan proyek, bukan sekadar mengikuti tren visual.',
+                skillsVisual: 'Komunikasi Visual',
+                skillsProduct: 'UI/UX & Produk Digital',
+                skillsTools: 'Tools',
+                experienceBadge: 'Pengalaman Profesional',
+                experienceHeadline: 'Pengalaman profesional dalam desain visual dan antarmuka digital.',
+                experienceDesc: 'Saya terlibat dalam kebutuhan desain digital dan pemasaran, mulai dari pengembangan visual hingga perancangan tampilan website yang intuitif.',
+                exp1Role: 'Graphic & UI Designer Website',
+                exp1Company: 'PT Tecnolica Malini Kayya',
+                exp1Meta: 'Remote · Purnawaktu',
+                exp1Period: 'Maret 2025 – Sekarang',
+                exp1Duration: '1 tahun 9 bulan',
+                exp1Summary: 'Berperan dalam mendukung pertumbuhan bisnis kecil dan menengah melalui pembuatan aset digital yang menarik secara visual serta antarmuka website yang intuitif untuk memperkuat kehadiran online klien.',
+                responsibilitiesLabel: 'Tanggung Jawab',
+                exp1Task1: 'Merancang layout website dalam format JPG dan PSD untuk kebutuhan review klien.',
+                exp1Task2: 'Membuat materi iklan digital, banner website, dan aset pemasaran digital lainnya.',
+                exp1Task3: 'Menerapkan prinsip UI/UX untuk meningkatkan engagement melalui desain yang efektif dan mudah digunakan.',
+                exp1Task4: 'Menerjemahkan tujuan pemasaran menjadi visual dan desain antarmuka berkualitas.',
+                exp1Task5: 'Membuat komponen UI yang bersih, konsisten, responsif, dan selaras dengan identitas brand klien.',
+                exp1Closing: 'Menggabungkan kebutuhan pengguna dan tujuan bisnis untuk menghasilkan solusi digital yang fungsional dan berdampak.',
+                exp2Role: 'Graphic Designer',
+                exp2Company: 'Setia Kawan Motor',
+                exp2Meta: 'On-site · Cirebon, Jawa Barat',
+                exp2Period: 'April 2024 – Sekarang',
+                exp2Duration: '2 tahun 8 bulan',
+                exp2Summary: 'Mendukung aktivitas pemasaran perusahaan melalui pembuatan desain visual yang menarik dan materi promosi untuk membantu komunikasi brand kepada pelanggan.',
+                exp2Task1: 'Mendesain brosur, X-banner, dan berbagai materi promosi.',
+                exp2Task2: 'Membuat konten media sosial untuk meningkatkan brand awareness.',
+                exp2Task3: 'Menjaga konsistensi desain di berbagai kanal pemasaran.',
+                exp2Closing: 'Mendukung penguatan identitas brand dan menarik perhatian calon pelanggan melalui komunikasi visual yang efektif.',
+                toastCopyTitle: 'Email Disalin',
+                toastCopyMsg: 'nursehanz101@gmail.com berhasil disalin ke clipboard.',
+                toastLinkTitle: 'Link Belum Diisi',
+                toastLinkMsgPrefix: 'Ganti atribut href pada kode HTML dengan tautan tujuan Anda untuk: '
+            },
+            en: {
+                navAbout: 'About',
+                navProjects: 'Portfolio',
+                navContact: 'Contact',
+                heroHeadline: '<span class="text-muted">Turning ideas</span> into meaningful visuals <span class="text-muted">and intuitive digital experiences.</span>',
+                heroSubtitle: 'Graphic Designer & UI/UX Designer based in Cirebon, Indonesia.',
+                heroCta: 'Explore My Work',
+                aboutBadge: 'About Me',
+                aboutHeadline: 'Meaningful design starts with <span class="text-muted">a clear idea and a thoughtful purpose.</span>',
+                aboutDesc: 'I’m <strong class="font-semibold text-charcoal dark:text-white">Nursehan Zaelani</strong>, a <strong class="font-semibold text-charcoal dark:text-white">Graphic Designer</strong> and <strong class="font-semibold text-charcoal dark:text-white">UI/UX Designer</strong> who enjoys turning ideas into strong visual communication and easy-to-use digital experiences. My work spans social media content, marketing materials, banners, and layouts, as well as wireframes, user flows, and interface prototypes. I bring creativity, visual attention to detail, and a user-centered mindset to every project.',
+                aboutCvBtn: 'View / Download CV',
+                projectsHeadline: 'Explore my work <span class="text-muted">across graphic design, UI/UX, and</span> digital projects.',
+                projectsBadge: 'Selected Works & Portfolio',
+                card1Title: 'Graphic Design Portfolio',
+                card1Desc: 'A collection of brochure designs, X-banners, ad banners, social media marketing materials, and visual identities to boost brand appeal.',
+                card1Action: 'Open Portfolio',
+                card2Title: 'Website UI Design Portfolio',
+                card2Desc: 'Modern, clean, and visually consistent website and landing page user interface (UI) designs crafted with Figma.',
+                card2Action: 'Open Portfolio',
+                card3Title: 'Other Projects',
+                card3Desc: 'Front-end web interface implementation (Junior Web Developer), structured data management, and various creative collaborations.',
+                card3Action: 'Open Projects',
+                ctaHeadline: 'Tell me <span class="text-muted">about your next</span> project',
+                ctaSubtitle: 'Available for freelance projects, remote roles, and creative collaborations.',
+                ctaEmail: 'Email Me',
+                footerRights: '© 2026 Nursehan Zaelani. All rights reserved.',
+
+                navServices: 'Services',
+                servicesBadge: 'What I Do',
+                servicesHeadline: 'Creative ideas, translated into purposeful design.',
+                servicesIntro: 'I help turn project needs into clear, considered visual and digital solutions.',
+                serviceGraphicTitle: 'Graphic Design',
+                serviceGraphicDesc: 'Creating engaging and consistent visual communication that reflects a brand’s character.',
+                serviceGraphic1: 'Social media & promotional content',
+                serviceGraphic2: 'Brochures, banners & layouts',
+                serviceGraphic3: 'Infographics & presentations',
+                serviceUiTitle: 'UI/UX Design',
+                serviceUiDesc: 'Designing structured digital interfaces that are easy to understand and comfortable to use.',
+                serviceUi1: 'Website & landing page UI',
+                serviceUi2: 'Wireframes & prototypes',
+                serviceUi3: 'User flows & information structure',
+                serviceCreativeTitle: 'Creative & Research',
+                serviceCreativeDesc: 'Developing creative directions through exploration, research, and design problem-solving.',
+                serviceCreative1: 'Visual and reference research',
+                serviceCreative2: 'Idea and concept exploration',
+                serviceCreative3: 'Design review and refinement',
+                processBadge: 'How I Work',
+                processHeadline: 'A thoughtful process, from understanding to refinement.',
+                processIntro: 'Every project has different needs. I use this process as a guide to keep design decisions aligned with the intended goals.',
+                process1Title: 'Discover',
+                process1Desc: 'Understanding the goals, needs, and context behind the design challenge.',
+                process2Title: 'Explore',
+                process2Desc: 'Gathering references and exploring visual directions and ideas.',
+                process3Title: 'Create',
+                process3Desc: 'Translating concepts into designs, layouts, wireframes, or prototypes.',
+                process4Title: 'Refine',
+                process4Desc: 'Reviewing details, improving consistency, and preparing the final deliverables.',
+                skillsBadge: 'Skills & Tools',
+                skillsHeadline: 'A blend of creativity and practical design skills.',
+                skillsIntro: 'I choose approaches and tools based on each project’s needs rather than simply following visual trends.',
+                skillsVisual: 'Visual Communication',
+                skillsProduct: 'UI/UX & Digital Product',
+                skillsTools: 'Tools',
+                experienceBadge: 'Professional Experience',
+                experienceHeadline: 'Professional experience in visual design and digital interfaces.',
+                experienceDesc: 'I work across digital design and marketing needs, from visual asset creation to designing intuitive website interfaces.',
+                exp1Role: 'Graphic & UI Designer Website',
+                exp1Company: 'PT Tecnolica Malini Kayya',
+                exp1Meta: 'Remote · Full-time',
+                exp1Period: 'March 2025 – Present',
+                exp1Duration: '1 year 9 months',
+                exp1Summary: 'Contribute to the growth of small and medium businesses by creating visually compelling digital assets and intuitive website interfaces that strengthen clients’ online presence.',
+                responsibilitiesLabel: 'Key Responsibilities',
+                exp1Task1: 'Designing website layouts in JPG and PSD formats for client review.',
+                exp1Task2: 'Creating digital ad creatives, website banners, and other digital marketing assets.',
+                exp1Task3: 'Applying UI/UX principles to improve engagement through effective, user-friendly design.',
+                exp1Task4: 'Translating marketing objectives into high-quality visuals and interface designs.',
+                exp1Task5: 'Crafting clean, consistent, responsive UI components aligned with client branding.',
+                exp1Closing: 'Bringing user needs and business objectives together to deliver functional, impactful digital solutions.',
+                exp2Role: 'Graphic Designer',
+                exp2Company: 'Setia Kawan Motor',
+                exp2Meta: 'On-site · Cirebon, West Java',
+                exp2Period: 'April 2024 – Present',
+                exp2Duration: '2 years 8 months',
+                exp2Summary: 'Support the company’s marketing efforts by creating visually appealing designs and promotional materials that communicate the brand to customers.',
+                exp2Task1: 'Designing brochures, X-banners, and various promotional materials.',
+                exp2Task2: 'Creating social media content to enhance brand awareness.',
+                exp2Task3: 'Ensuring design consistency across various marketing channels.',
+                exp2Closing: 'Supporting brand recognition and attracting potential customers through effective visual communication.',
+                toastCopyTitle: 'Email Copied',
+                toastCopyMsg: 'nursehanz101@gmail.com has been copied to your clipboard.',
+                toastLinkTitle: 'Placeholder Link',
+                toastLinkMsgPrefix: 'Replace the href attribute in the HTML file with your actual URL for: '
+            }
+        };
+
+        let currentLang = localStorage.getItem('portfolio_lang') || 'id';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('portfolio_lang', lang);
+            document.documentElement.lang = lang;
+            const t = translations[lang];
+
+            // Update elemen teks biasa
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            // Update elemen dengan markup HTML (two-tone headings & bold tags)
+            document.getElementById('hero-headline').innerHTML = t.heroHeadline;
+            document.getElementById('about-headline').innerHTML = t.aboutHeadline;
+            document.getElementById('about-desc').innerHTML = t.aboutDesc;
+            document.getElementById('projects-headline').innerHTML = t.projectsHeadline;
+            document.getElementById('cta-headline').innerHTML = t.ctaHeadline;
+            initLucideIcons();
+
+            // Update tampilan tombol toggle ID / EN
+            const btnId = document.getElementById('lang-id-btn');
+            const btnEn = document.getElementById('lang-en-btn');
+            const activeClasses = ['bg-charcoal', 'text-white', 'dark:bg-stonebase', 'dark:text-charcoal'];
+            const inactiveClasses = ['text-muted', 'hover:text-charcoal', 'dark:hover:text-white'];
+
+            if (lang === 'id') {
+                btnId.classList.add(...activeClasses);
+                btnId.classList.remove(...inactiveClasses);
+                btnEn.classList.remove(...activeClasses);
+                btnEn.classList.add(...inactiveClasses);
+            } else {
+                btnEn.classList.add(...activeClasses);
+                btnEn.classList.remove(...inactiveClasses);
+                btnId.classList.remove(...activeClasses);
+                btnId.classList.add(...inactiveClasses);
+            }
+        }
+
+        document.getElementById('lang-id-btn').addEventListener('click', () => applyLanguage('id'));
+        document.getElementById('lang-en-btn').addEventListener('click', () => applyLanguage('en'));
+
+        // Terapkan bahasa tersimpan saat halaman dimuat
+        applyLanguage(currentLang);
+
+        // ---------------------------------------------------------------------
+        // 2. FITUR DARK MODE & LIGHT MODE
+        // ---------------------------------------------------------------------
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const htmlElement = document.documentElement;
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('portfolio_theme', 'dark');
+            } else {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('portfolio_theme', 'light');
+            }
+        }
+
+        // Cek preferensi tema tersimpan atau preferensi sistem
+        const savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            applyTheme(true);
+        } else {
+            applyTheme(false);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isCurrentlyDark = htmlElement.classList.contains('dark');
+            applyTheme(!isCurrentlyDark);
         });
 
-        // Update language text on both desktop and mobile buttons
-        if (newLang === 'en') {
-            langTextMobile.textContent = 'ENG';
-            langTextDesktop.textContent = 'ENG';
-        } else {
-            langTextMobile.textContent = 'IDN';
-            langTextDesktop.textContent = 'IDN';
+        // ---------------------------------------------------------------------
+        // 3. NOTIFIKASI TOAST & COPY EMAIL
+        // ---------------------------------------------------------------------
+        let toastTimer;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
         }
-    }
 
-    // Dark Mode functionality
-    const darkModeSwitch = document.getElementById('darkModeSwitch');
-    const navLogo = document.getElementById('nav-logo'); // Added this line
+        // Pengingat jika link placeholder (CV & 2 Kotak Portofolio lainnya) belum diisi
+        const placeholderLinks = document.querySelectorAll('.placeholder-link-btn');
+        placeholderLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.includes('example.com')) {
+                    e.preventDefault();
+                    const t = translations[currentLang];
+                    const label = link.getAttribute('data-placeholder-link');
+                    showToast(t.toastLinkTitle, `${t.toastLinkMsgPrefix}${label}`);
+                }
+            });
+        });
 
-    // Check for saved user preference
-    const savedDarkMode = localStorage.getItem('darkMode');
-    if (savedDarkMode === 'enabled') {
-        enableDarkMode();
-    } else {
-        // Ensure the logo is correct on page load for light mode
-        disableDarkMode();
-    }
 
-    darkModeSwitch.addEventListener('click', toggleDarkMode);
+        // Reveal konten secara bertahap saat masuk viewport.
+        // Konten tetap terlihat jika browser tidak mendukung IntersectionObserver.
+        (function initMotionEffects() {
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-    function toggleDarkMode() {
-        if (document.body.classList.contains('dark-mode')) {
-            disableDarkMode();
-        } else {
-            enableDarkMode();
-        }
-    }
+            const revealTargets = document.querySelectorAll(
+                'main section > div, main section article, main section .grid > div.rounded-2xl'
+            );
+            revealTargets.forEach((element, index) => {
+                element.setAttribute('data-reveal', '');
+                element.style.setProperty('--reveal-delay', `${(index % 4) * 85}ms`);
+            });
 
-    function enableDarkMode() {
-        document.body.classList.add('dark-mode');
-        darkModeSwitch.classList.add('dark-mode');
-        navLogo.src = 'img/logo2.png'; // Updated this line
-        localStorage.setItem('darkMode', 'enabled');
-    }
+            document.body.classList.add('motion-ready');
+            const observer = new IntersectionObserver((entries, currentObserver) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        currentObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
 
-    function disableDarkMode() {
-        document.body.classList.remove('dark-mode');
-        darkModeSwitch.classList.remove('dark-mode');
-        navLogo.src = 'img/logo1.png'; // Updated this line
-        localStorage.setItem('darkMode', 'disabled');
-    }
+            revealTargets.forEach(element => observer.observe(element));
+        })();
 
-    // Carousel
-    let currentSlide = 0;
-    let images = [];
-
-    function openModal(imgArray) {
-        images = imgArray;
-        currentSlide = 0;
-        renderCarousel();
-        document.getElementById("certModal").style.display = "flex";
-    }
-
-    function closeModal() {
-        document.getElementById("certModal").style.display = "none";
-    }
-
-    function renderCarousel() {
-        const container = document.getElementById("carouselContainer");
-        container.innerHTML = images.map(src => `<div class="carousel-slide"><img src="${src}" alt="Certificate"></div>`).join('');
-        showSlide(currentSlide);
-    }
-
-    function changeSlide(n) {
-        currentSlide += n;
-        if (currentSlide < 0) currentSlide = images.length - 1;
-        if (currentSlide >= images.length) currentSlide = 0;
-        showSlide(currentSlide);
-    }
-
-    function showSlide(index) {
-        const container = document.getElementById("carouselContainer");
-        container.style.transform = `translateX(-${index * 100}%)`;
-    }
-</script>
-
+    </script>
 </body>
 </html>
