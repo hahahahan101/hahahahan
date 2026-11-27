@@ -234,6 +234,13 @@
         #top > div:first-child > section h1 { animation: hero-rise .85s .12s both cubic-bezier(.2,.7,.2,1); }
         #top > div:first-child > section > p { animation: hero-rise .75s .25s both cubic-bezier(.2,.7,.2,1); }
         @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        /* Mobile navigation: compact controls + accessible dropdown */
+        @media (max-width: 639px) {
+            header { position: relative; z-index: 60; }
+            #mobile-nav { max-height: calc(100vh - 7rem); overflow-y: auto; }
+            #mobile-nav a { -webkit-tap-highlight-color: transparent; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
             .motion-ready [data-reveal] { opacity: 1; transform: none; }
@@ -268,17 +275,17 @@
         <div class="bg-stonebase dark:bg-darkstone relative z-20 pb-14 sm:pb-20 shadow-[0_12px_30px_-15px_rgba(0,0,0,0.04)] transition-colors duration-300">
             
             <!-- 1. TOP NAVBAR -->
-            <header class="px-5 sm:px-10 pt-6 sm:pt-8 pb-4">
-                <div class="flex flex-wrap items-center justify-between gap-4">
+            <header class="px-4 sm:px-10 pt-5 sm:pt-8 pb-4">
+                <div class="relative flex items-center justify-between gap-3">
                     
                     <!-- Text-only wordmark -->
                     <a href="#top" aria-label="Beranda Nursehan Zaelani"
-                       class="font-display font-bold text-base sm:text-lg tracking-[-0.04em] text-charcoal dark:text-stonebase hover:opacity-70 transition-opacity">
+                       class="shrink-0 font-display font-bold text-[15px] sm:text-lg tracking-[-0.04em] text-charcoal dark:text-stonebase hover:opacity-70 transition-opacity">
                         Nursehan Zaelani
                     </a>
 
-                    <!-- Kanan: Menu Navigasi + Toggle Bahasa (ID/EN) + Toggle Dark/Light Mode -->
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                    <!-- Desktop navigation + controls -->
+                    <div class="hidden sm:flex items-center gap-5">
                         <nav aria-label="Navigasi Utama" class="flex items-center gap-3 sm:gap-5 text-xs sm:text-[13px] font-medium text-charcoal/80 dark:text-stonebase/80">
                             <a href="#about" data-i18n="navAbout" class="hover:text-charcoal dark:hover:text-white transition-colors">Tentang</a>
                             <a href="#services" data-i18n="navServices" class="hover:text-charcoal dark:hover:text-white transition-colors">Layanan</a>
@@ -319,6 +326,28 @@
                         </div>
                     </div>
 
+                    <!-- Mobile controls -->
+                    <div class="flex sm:hidden items-center gap-1.5">
+                        <div class="inline-flex items-center p-0.5 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline shadow-2xs" role="group" aria-label="Pilih Bahasa">
+                            <button type="button" id="lang-id-btn-mobile" class="px-2 py-1 rounded-full text-[10px] font-semibold bg-charcoal text-white dark:bg-stonebase dark:text-charcoal">ID</button>
+                            <button type="button" id="lang-en-btn-mobile" class="px-2 py-1 rounded-full text-[10px] font-semibold text-muted hover:text-charcoal dark:hover:text-white">EN</button>
+                        </div>
+                        <button type="button" id="theme-toggle-btn-mobile" aria-label="Ganti Tema Terang atau Gelap" class="w-8 h-8 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase flex items-center justify-center shadow-2xs">
+                            <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+                            <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+                        </button>
+                        <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" class="w-8 h-8 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase flex items-center justify-center shadow-2xs">
+                            <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Mobile dropdown navigation -->
+                    <nav id="mobile-nav" aria-label="Navigasi Mobile" class="hidden absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 p-2 rounded-2xl bg-white/95 dark:bg-darkcard/95 backdrop-blur-md border border-[#E2E1DD] dark:border-darkhairline shadow-xl">
+                        <a href="#about" data-i18n="navAbout" class="block px-4 py-3 rounded-xl text-sm font-medium hover:bg-stonebase dark:hover:bg-darkstone">Tentang</a>
+                        <a href="#services" data-i18n="navServices" class="block px-4 py-3 rounded-xl text-sm font-medium hover:bg-stonebase dark:hover:bg-darkstone">Layanan</a>
+                        <a href="#projects" data-i18n="navProjects" class="block px-4 py-3 rounded-xl text-sm font-medium hover:bg-stonebase dark:hover:bg-darkstone">Portofolio</a>
+                        <a href="#contact" data-i18n="navContact" class="block px-4 py-3 rounded-xl text-sm font-medium hover:bg-stonebase dark:hover:bg-darkstone">Kontak</a>
+                    </nav>
                 </div>
             </header>
 
@@ -330,7 +359,7 @@
                     <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white dark:bg-darkcard p-1 border border-[#E2E1DD] dark:border-darkhairline shadow-sm">
                         <!-- Anda dapat mengganti src gambar ini dengan URL foto profil Anda -->
                         <img 
-                            src="https://instagram.fcbn1-1.fna.fbcdn.net/v/t51.82787-19/929013036_18102839345664009_8540684650524407209_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GCydXzcJ0J_8b1BAAKl1I21wm4Z2bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDYwLkMzIn0%3D&_nc_ohc=4b1lvvqsxZ8Q7kNvwGfm8k4&_nc_oc=AdqKhHgujo7z2NO-cxFrKZ5MvJaaoKb52TNtxKiWehW-fJHzS2DS8wsfIVSc-ia9fHc&_nc_zt=24&_nc_ht=instagram.fcbn1-1.fna&_nc_gid=lFOqv6L4kvwuygdvWmRHXw&_nc_ss=7b3a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUOj_SuV40RXcmrVS4w7caBkU7uPIqCnIkUuiQHCqC9nA&oe=6B0F9EAC" 
+                            src="https://media.licdn.com/dms/image/v2/D5603AQHwhgcLJLjPIQ/profile-displayphoto-scale_200_200/B56aIbMA0cGUAc-/0/1795752465915?e=1797465600&v=beta&t=EgqC8IMirtqMH-8y3r9nXWRqkxZJc7bAQOYxnt94rUk" 
                             alt="Foto Profil Nursehan Zaelani" 
                             onerror="this.src='https://placehold.co/200x200/1C1C1C/FFFFFF?text=NZ'"
                             class="w-full h-full object-cover rounded-full grayscale contrast-110"
@@ -483,10 +512,10 @@
 
                     <!-- =========================================================
                          KOTAK 1: PORTOFOLIO DESIGN GRAFIS
-                         Tautan default diambil dari CV Anda (https://bit.ly/portosehan_182).
+                         Tautan default diambil dari CV Anda (https://dribbble.com/hahahahan_101).
                     ========================================================== -->
                     <a 
-                        href="https://bit.ly/portosehan_182" 
+                        href="https://dribbble.com/hahahahan_101" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         class="group bg-white/80 dark:bg-darkcard/90 hover:bg-white dark:hover:bg-darkcard rounded-[26px] p-6 sm:p-7 border border-[#E5E4E0] dark:border-darkhairline hover:border-charcoal/30 dark:hover:border-stonebase/30 shadow-2xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
@@ -794,11 +823,11 @@
                     <p data-i18n="footerRights">&copy; 2026 Nursehan Zaelani. Hak cipta dilindungi.</p>
                     
                     <div class="flex items-center gap-2.5 font-medium text-charcoal/80 dark:text-stonebase/80">
-                        <a href="https://www.linkedin.com/search/results/all/?keywords=Nursehan%20Zaelani" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">LinkedIn</a>
+                        <a href="https://www.linkedin.com/in/hahahahan/" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">LinkedIn</a>
                         <span class="text-muted/60">/</span>
-                        <a href="https://bit.ly/portosehan_182" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">Design Portfolio</a>
+                        <a href="https://dribbble.com/hahahahan_101" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">Dribbble</a>
                         <span class="text-muted/60">/</span>
-                        <a href="https://wa.me/6289602307535" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">WhatsApp</a>
+                        <a href="https://www.instagram.com/hahahahan_101/" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal dark:hover:text-white transition-colors">Instagram</a>
                     </div>
                 </div>
             </footer>
@@ -1082,6 +1111,52 @@
         // ---------------------------------------------------------------------
         // 2. FITUR DARK MODE & LIGHT MODE
         // ---------------------------------------------------------------------
+        // ---------------------------------------------------------------------
+        // MOBILE NAVIGATION + MOBILE CONTROLS
+        // ---------------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+                mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+                mobileNav.classList.toggle('hidden', isOpen);
+                if (mobileMenuIcon) {
+                    mobileMenuIcon.setAttribute('data-lucide', isOpen ? 'menu' : 'x');
+                    lucide.createIcons();
+                }
+            });
+
+            mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+                    if (mobileMenuIcon) {
+                        mobileMenuIcon.setAttribute('data-lucide', 'menu');
+                        lucide.createIcons();
+                    }
+                });
+            });
+        }
+
+        const mobileLangId = document.getElementById('lang-id-btn-mobile');
+        const mobileLangEn = document.getElementById('lang-en-btn-mobile');
+        if (mobileLangId && mobileLangEn) {
+            mobileLangId.addEventListener('click', () => applyLanguage('id'));
+            mobileLangEn.addEventListener('click', () => applyLanguage('en'));
+        }
+
+        const mobileThemeBtn = document.getElementById('theme-toggle-btn-mobile');
+        if (mobileThemeBtn) {
+            mobileThemeBtn.addEventListener('click', () => {
+                document.getElementById('theme-toggle-btn')?.click();
+            });
+        }
+
         const themeToggleBtn = document.getElementById('theme-toggle-btn');
         const htmlElement = document.documentElement;
 
