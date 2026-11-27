@@ -276,35 +276,34 @@
                         Nursehan Zaelani
                     </a>
 
-                    <!-- Tombol menu khusus layar kecil -->
+                    <!-- Fitur bahasa dan tema selalu terlihat, termasuk pada layar kecil -->
+                    <div class="order-2 md:order-3 flex items-center gap-2 ml-auto md:ml-0">
+                        <div class="inline-flex items-center p-0.5 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline shadow-2xs" role="group" aria-label="Pilih Bahasa">
+                            <button type="button" id="lang-id-btn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer bg-charcoal text-white dark:bg-stonebase dark:text-charcoal">ID</button>
+                            <button type="button" id="lang-en-btn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer text-muted hover:text-charcoal dark:hover:text-white">EN</button>
+                        </div>
+                        <button type="button" id="theme-toggle-btn" aria-label="Ganti Tema Terang atau Gelap"
+                            class="w-9 h-9 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase hover:bg-charcoal hover:text-white dark:hover:bg-stonebase dark:hover:text-charcoal flex items-center justify-center shadow-2xs transition-all duration-200 cursor-pointer active:scale-95">
+                            <i data-lucide="moon" id="theme-icon-moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+                            <i data-lucide="sun" id="theme-icon-sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+                        </button>
+                    </div>
+
+                    <!-- Tombol hamburger hanya untuk tautan navigasi -->
                     <button type="button" id="mobile-menu-toggle"
-                        class="md:hidden w-10 h-10 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase flex items-center justify-center transition-colors"
+                        class="order-3 md:hidden w-10 h-10 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase flex items-center justify-center transition-colors"
                         aria-label="Buka menu navigasi" aria-controls="mobile-nav-panel" aria-expanded="false">
                         <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
                     </button>
 
-                    <!-- Navigasi dan fitur: dropdown pada mobile, sejajar pada desktop -->
-                    <div id="mobile-nav-panel" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-4 md:gap-5 pt-3 md:pt-0 border-t border-hairline dark:border-darkhairline md:border-0">
+                    <!-- Hanya tautan navigasi yang masuk ke menu hamburger -->
+                    <div id="mobile-nav-panel" class="order-4 md:order-2 hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-4 md:gap-5 pt-3 md:pt-0 border-t border-hairline dark:border-darkhairline md:border-0">
                         <nav aria-label="Navigasi Utama" class="flex flex-col md:flex-row md:items-center gap-3 md:gap-5 text-sm md:text-[13px] font-medium text-charcoal/80 dark:text-stonebase/80">
                             <a href="#about" data-i18n="navAbout" class="py-1 hover:text-charcoal dark:hover:text-white transition-colors">Tentang</a>
                             <a href="#services" data-i18n="navServices" class="py-1 hover:text-charcoal dark:hover:text-white transition-colors">Layanan</a>
                             <a href="#projects" data-i18n="navProjects" class="py-1 hover:text-charcoal dark:hover:text-white transition-colors">Portofolio</a>
                             <a href="#contact" data-i18n="navContact" class="py-1 hover:text-charcoal dark:hover:text-white transition-colors">Kontak</a>
                         </nav>
-
-                        <!-- Kontrol Bahasa & Tema -->
-                        <div class="flex items-center gap-2 self-start md:self-auto">
-                            <div class="inline-flex items-center p-0.5 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline shadow-2xs" role="group" aria-label="Pilih Bahasa">
-                                <button type="button" id="lang-id-btn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer bg-charcoal text-white dark:bg-stonebase dark:text-charcoal">ID</button>
-                                <button type="button" id="lang-en-btn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer text-muted hover:text-charcoal dark:hover:text-white">EN</button>
-                            </div>
-
-                            <button type="button" id="theme-toggle-btn" aria-label="Ganti Tema Terang atau Gelap"
-                                class="w-9 h-9 rounded-full bg-white dark:bg-darkcard border border-[#E2E1DD] dark:border-darkhairline text-charcoal dark:text-stonebase hover:bg-charcoal hover:text-white dark:hover:bg-stonebase dark:hover:text-charcoal flex items-center justify-center shadow-2xs transition-all duration-200 cursor-pointer active:scale-95">
-                                <i data-lucide="moon" id="theme-icon-moon" class="w-3.5 h-3.5 block dark:hidden"></i>
-                                <i data-lucide="sun" id="theme-icon-sun" class="w-3.5 h-3.5 hidden dark:block"></i>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </header>
@@ -333,7 +332,7 @@
 
                 <!-- Eyebrow identitas profesional -->
                 <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-muted mb-4">
-                    Graphic Design <span class="mx-1.5 opacity-50">/</span> UI/UX Design <span class="mx-1.5 opacity-50"></span>
+                    Graphic Design <span class="mx-1.5 opacity-50">/</span> UI/UX Design <span class="mx-1.5 opacity-50">/</span> Digital Portfolio
                 </p>
 
                 <!-- Headline Utama Two-Tone sesuai CV -->
